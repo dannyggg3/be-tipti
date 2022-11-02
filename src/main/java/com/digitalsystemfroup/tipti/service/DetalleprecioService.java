@@ -1,0 +1,109 @@
+package com.digitalsystemfroup.tipti.service;
+
+import com.digitalsystemfroup.tipti.domain.Detalleprecio;
+import com.digitalsystemfroup.tipti.domain.Item;
+import com.digitalsystemfroup.tipti.model.DetalleprecioDTO;
+import com.digitalsystemfroup.tipti.repos.DetalleprecioRepository;
+import com.digitalsystemfroup.tipti.repos.ItemRepository;
+import java.util.List;
+import java.util.stream.Collectors;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+
+@Service
+public class DetalleprecioService {
+
+    private final DetalleprecioRepository detalleprecioRepository;
+    private final ItemRepository itemRepository;
+
+    public DetalleprecioService(final DetalleprecioRepository detalleprecioRepository,
+            final ItemRepository itemRepository) {
+        this.detalleprecioRepository = detalleprecioRepository;
+        this.itemRepository = itemRepository;
+    }
+
+    public List<DetalleprecioDTO> findAll() {
+        return detalleprecioRepository.findAll(Sort.by("iddetalleprecio"))
+                .stream()
+                .map(detalleprecio -> mapToDTO(detalleprecio, new DetalleprecioDTO()))
+                .collect(Collectors.toList());
+    }
+
+    public DetalleprecioDTO get(final Long iddetalleprecio) {
+        return detalleprecioRepository.findById(iddetalleprecio)
+                .map(detalleprecio -> mapToDTO(detalleprecio, new DetalleprecioDTO()))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    public Long create(final DetalleprecioDTO detalleprecioDTO) {
+        final Detalleprecio detalleprecio = new Detalleprecio();
+        mapToEntity(detalleprecioDTO, detalleprecio);
+        return detalleprecioRepository.save(detalleprecio).getIddetalleprecio();
+    }
+
+    public void update(final Long iddetalleprecio, final DetalleprecioDTO detalleprecioDTO) {
+        final Detalleprecio detalleprecio = detalleprecioRepository.findById(iddetalleprecio)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        mapToEntity(detalleprecioDTO, detalleprecio);
+        detalleprecioRepository.save(detalleprecio);
+    }
+
+    public void delete(final Long iddetalleprecio) {
+        detalleprecioRepository.deleteById(iddetalleprecio);
+    }
+
+    private DetalleprecioDTO mapToDTO(final Detalleprecio detalleprecio,
+            final DetalleprecioDTO detalleprecioDTO) {
+        detalleprecioDTO.setIddetalleprecio(detalleprecio.getIddetalleprecio());
+        detalleprecioDTO.setPreciocosto(detalleprecio.getPreciocosto());
+        detalleprecioDTO.setPrecioventa(detalleprecio.getPrecioventa());
+        detalleprecioDTO.setPreciomayoreo(detalleprecio.getPreciomayoreo());
+        detalleprecioDTO.setPreciopromocion(detalleprecio.getPreciopromocion());
+        detalleprecioDTO.setCantidadpormayor(detalleprecio.getCantidadpormayor());
+        detalleprecioDTO.setComentario(detalleprecio.getComentario());
+        detalleprecioDTO.setFechainicio(detalleprecio.getFechainicio());
+        detalleprecioDTO.setFechafin(detalleprecio.getFechafin());
+        detalleprecioDTO.setAplicapromocion(detalleprecio.getAplicapromocion());
+        detalleprecioDTO.setFechainiciopromocion(detalleprecio.getFechainiciopromocion());
+        detalleprecioDTO.setFechafinpromocion(detalleprecio.getFechafinpromocion());
+        detalleprecioDTO.setEstado(detalleprecio.getEstado());
+        detalleprecioDTO.setIdempresasucursal(detalleprecio.getIdempresasucursal());
+        detalleprecioDTO.setFecharegistro(detalleprecio.getFecharegistro());
+        detalleprecioDTO.setFechamodificacion(detalleprecio.getFechamodificacion());
+        detalleprecioDTO.setIdusuariocrea(detalleprecio.getIdusuariocrea());
+        detalleprecioDTO.setIdusuariomodifica(detalleprecio.getIdusuariomodifica());
+        detalleprecioDTO.setIplog(detalleprecio.getIplog());
+        detalleprecioDTO.setIditem(detalleprecio.getIditem() == null ? null : detalleprecio.getIditem().getIditem());
+        return detalleprecioDTO;
+    }
+
+    private Detalleprecio mapToEntity(final DetalleprecioDTO detalleprecioDTO,
+            final Detalleprecio detalleprecio) {
+        detalleprecio.setPreciocosto(detalleprecioDTO.getPreciocosto());
+        detalleprecio.setPrecioventa(detalleprecioDTO.getPrecioventa());
+        detalleprecio.setPreciomayoreo(detalleprecioDTO.getPreciomayoreo());
+        detalleprecio.setPreciopromocion(detalleprecioDTO.getPreciopromocion());
+        detalleprecio.setCantidadpormayor(detalleprecioDTO.getCantidadpormayor());
+        detalleprecio.setComentario(detalleprecioDTO.getComentario());
+        detalleprecio.setFechainicio(detalleprecioDTO.getFechainicio());
+        detalleprecio.setFechafin(detalleprecioDTO.getFechafin());
+        detalleprecio.setAplicapromocion(detalleprecioDTO.getAplicapromocion());
+        detalleprecio.setFechainiciopromocion(detalleprecioDTO.getFechainiciopromocion());
+        detalleprecio.setFechafinpromocion(detalleprecioDTO.getFechafinpromocion());
+        detalleprecio.setEstado(detalleprecioDTO.getEstado());
+        detalleprecio.setIdempresasucursal(detalleprecioDTO.getIdempresasucursal());
+        detalleprecio.setFecharegistro(detalleprecioDTO.getFecharegistro());
+        detalleprecio.setFechamodificacion(detalleprecioDTO.getFechamodificacion());
+        detalleprecio.setIdusuariocrea(detalleprecioDTO.getIdusuariocrea());
+        detalleprecio.setIdusuariomodifica(detalleprecioDTO.getIdusuariomodifica());
+        detalleprecio.setIplog(detalleprecioDTO.getIplog());
+        final Item iditem = detalleprecioDTO.getIditem() == null ? null : itemRepository.findById(detalleprecioDTO.getIditem())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "iditem not found"));
+        detalleprecio.setIditem(iditem);
+        return detalleprecio;
+    }
+
+}

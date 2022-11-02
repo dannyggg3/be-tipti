@@ -1,0 +1,456 @@
+package com.digitalsystemfroup.tipti.service;
+
+import com.digitalsystemfroup.request.CreateProveedorREQUEST;
+import com.digitalsystemfroup.request.productos.CreateInventarioREQUEST;
+import com.digitalsystemfroup.request.productos.CreateProductsItemsREQUEST;
+import com.digitalsystemfroup.request.productos.InventarioREQUEST;
+import com.digitalsystemfroup.request.productos.ProductItemREQUEST;
+import com.digitalsystemfroup.tipti.domain.Bodega;
+import com.digitalsystemfroup.tipti.domain.Categoria;
+import com.digitalsystemfroup.tipti.domain.Detalleorden;
+import com.digitalsystemfroup.tipti.domain.Detalleprecio;
+import com.digitalsystemfroup.tipti.domain.Empresa;
+import com.digitalsystemfroup.tipti.domain.Item;
+import com.digitalsystemfroup.tipti.domain.Marca;
+import com.digitalsystemfroup.tipti.domain.Movimientobodegaitem;
+import com.digitalsystemfroup.tipti.domain.Persona;
+import com.digitalsystemfroup.tipti.domain.Producto;
+import com.digitalsystemfroup.tipti.domain.Proveedor;
+import com.digitalsystemfroup.tipti.domain.Saldobodegaitem;
+import com.digitalsystemfroup.tipti.domain.Tipomovimiento;
+import com.digitalsystemfroup.tipti.domain.Tipoproducto;
+import com.digitalsystemfroup.tipti.domain.Unidadmedida;
+import com.digitalsystemfroup.tipti.exception.ExceptionHandling;
+import com.digitalsystemfroup.tipti.model.DetalleprecioDTO;
+import com.digitalsystemfroup.tipti.model.ItemDTO;
+import com.digitalsystemfroup.tipti.model.MovimientobodegaitemDTO;
+import com.digitalsystemfroup.tipti.model.ProductoDTO;
+import com.digitalsystemfroup.tipti.model.SaldobodegaitemDTO;
+import com.digitalsystemfroup.tipti.repos.BodegaRepository;
+import com.digitalsystemfroup.tipti.repos.CategoriaRepository;
+import com.digitalsystemfroup.tipti.repos.DetalleprecioRepository;
+import com.digitalsystemfroup.tipti.repos.EmpresaRepository;
+import com.digitalsystemfroup.tipti.repos.ItemRepository;
+import com.digitalsystemfroup.tipti.repos.MarcaRepository;
+import com.digitalsystemfroup.tipti.repos.MovimientobodegaitemRepository;
+import com.digitalsystemfroup.tipti.repos.ProductoRepository;
+import com.digitalsystemfroup.tipti.repos.SaldobodegaitemRepository;
+import com.digitalsystemfroup.tipti.repos.TipomovimientoRepository;
+import com.digitalsystemfroup.tipti.repos.TipoproductoRepository;
+import com.digitalsystemfroup.tipti.repos.UnidadmedidaRepository;
+import com.digitalsystemfroup.tipti.utils.EcReturn;
+
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
+
+
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+
+@Service
+public class ItemService {
+
+    private final ItemRepository itemRepository;
+    private final MarcaRepository marcaRepository;
+    private final ProductoRepository productoRepository;
+    private final CategoriaRepository categoriaRepository;
+    private final EmpresaRepository empresaRepository;
+    private final TipoproductoRepository tipoproductoRepository;
+    private final UnidadmedidaRepository unidadmedidaRepository;
+    private final BodegaRepository bodegaRepository;
+    private final DetalleprecioRepository detalleprecioRepository;
+    private final SaldobodegaitemRepository saldobodegaitemRepository;
+    private final MovimientobodegaitemRepository movimientobodegaitemRepository;
+    private final TipomovimientoRepository tipomovimientoRepository;
+    
+    
+
+    public ItemService(final ItemRepository itemRepository, final MarcaRepository marcaRepository,
+            final ProductoRepository productoRepository,
+            final CategoriaRepository categoriaRepository,
+            final EmpresaRepository empresaRepository,
+            final TipoproductoRepository tipoproductoRepository,
+            final UnidadmedidaRepository unidadmedidaRepository,
+            final DetalleprecioRepository detalleprecioRepository,
+            final BodegaRepository bodegaRepository,
+            final SaldobodegaitemRepository saldobodegaitemRepository, 
+            final MovimientobodegaitemRepository movimientobodegaitemRepository,
+            final TipomovimientoRepository tipomovimientoRepository
+           ) {
+	        this.itemRepository = itemRepository;
+	        this.marcaRepository = marcaRepository;
+	        this.productoRepository = productoRepository;
+	        this.categoriaRepository = categoriaRepository;
+	        this.empresaRepository = empresaRepository;
+	        this.tipoproductoRepository = tipoproductoRepository;
+	        this.unidadmedidaRepository = unidadmedidaRepository;
+	        this.bodegaRepository = bodegaRepository;
+	        this.detalleprecioRepository = detalleprecioRepository;
+	        this.saldobodegaitemRepository = saldobodegaitemRepository;
+	        this.movimientobodegaitemRepository = movimientobodegaitemRepository;
+	        this.tipomovimientoRepository = tipomovimientoRepository;
+    }
+
+    public List<ItemDTO> findAll() {
+        return itemRepository.findAll(Sort.by("iditem"))
+                .stream()
+                .map(item -> mapToDTO(item, new ItemDTO()))
+                .collect(Collectors.toList());
+    }
+
+    public ItemDTO get(final Long iditem) {
+        return itemRepository.findById(iditem)
+                .map(item -> mapToDTO(item, new ItemDTO()))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    public Long create(final ItemDTO itemDTO) {
+        final Item item = new Item();
+        mapToEntity(itemDTO, item);
+        return itemRepository.save(item).getIditem();
+    }
+
+    public void update(final Long iditem, final ItemDTO itemDTO) {
+        final Item item = itemRepository.findById(iditem)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        mapToEntity(itemDTO, item);
+        itemRepository.save(item);
+    }
+
+    public void delete(final Long iditem) {
+        itemRepository.deleteById(iditem);
+    }
+    
+    
+    
+    
+ public EcReturn createProductsItems(final CreateProductsItemsREQUEST productosItems) {
+    	
+    	try {
+    		
+    		EcReturn vl_return = new EcReturn();
+    		
+    		 for(ProductItemREQUEST productoItem :productosItems.getProductos()) {
+    			 
+    			 if(productoRepository.existsByCodigoIgnoreCase(productoItem.getProducto().getCodigo())) {
+    	    			
+    					
+    	    	}else {
+    	    		
+    	    		productoItem.getProducto().setFecharegistro(OffsetDateTime.now().toString());
+    	    		productoItem.getProducto().setFechamodificacion(OffsetDateTime.now().toString());
+    	    		productoItem.getItem().setFecharegistro(OffsetDateTime.now());
+    	    		productoItem.getItem().setFechamodificacion(OffsetDateTime.now());
+    	    		final Producto producto = new Producto();
+    	            mapToEntityProducto(productoItem.getProducto(), producto);
+    	            productoRepository.save(producto).getIdproducto();
+    	            productoItem.getItem().setIdproducto(producto.getIdproducto());
+    	            final Item item = new Item();
+    	            mapToEntity(productoItem.getItem(), item);
+    	            itemRepository.save(item).getIditem();
+    	            productoItem.getProducto().setIdproducto(producto.getIdproducto());
+    	            productoItem.getItem().setIditem(item.getIditem());
+    	    		
+    	    	}
+    			 
+    		 }
+    		
+    		
+    		vl_return.setCorrectProcess(true);
+    		vl_return.setData(productosItems);
+    		vl_return.setMessage("Datos registrados");
+    		
+        	return vl_return;
+        	
+    		
+			
+    	} catch (Exception err) {
+            return ExceptionHandling.get(err);
+        }
+    	
+    }
+
+ 
+ 
+ public EcReturn createInventario(final CreateInventarioREQUEST productosItems) {
+ 	
+ 	try {
+ 		
+ 		EcReturn vl_return = new EcReturn();
+ 		
+ 		 for(InventarioREQUEST productoItem :productosItems.getProductos()) {
+ 			 
+ 			 if(productoRepository.existsByCodigoIgnoreCase(productoItem.getProducto().getCodigo())) {
+ 	    			
+ 					
+ 	    	}else {
+ 	    		
+ 	    		productoItem.getProducto().setFecharegistro(OffsetDateTime.now().toString());
+ 	    		productoItem.getProducto().setFechamodificacion(OffsetDateTime.now().toString());
+ 	    		productoItem.getProducto().setIdempresa(productosItems.getIdempresa());
+ 	    		productoItem.getProducto().setIdempresasucursal(productosItems.getIdempresasucursal());
+ 	    		productoItem.getProducto().setIdusuariocrea(productosItems.getIdUsuario());
+ 	    		productoItem.getProducto().setIdusuariomodifica(productosItems.getIdUsuario());
+ 	    		productoItem.getProducto().setIplog(productosItems.getIplog());
+ 	    		
+ 	    		productoItem.getItem().setFecharegistro(OffsetDateTime.now());
+ 	    		productoItem.getItem().setFechamodificacion(OffsetDateTime.now());
+ 	    		productoItem.getItem().setIdempresasucursal(productosItems.getIdempresasucursal());
+ 	    		productoItem.getItem().setIdusuariocrea(productosItems.getIdUsuario());
+ 	    		productoItem.getItem().setIdusuariomodifica(productosItems.getIdUsuario());
+ 	    		productoItem.getItem().setIplog(productosItems.getIplog());
+ 	    		
+ 	    		productoItem.getPrecio().setFecharegistro(OffsetDateTime.now());
+ 	    		productoItem.getPrecio().setFechamodificacion(OffsetDateTime.now());
+ 	    		productoItem.getPrecio().setIdempresasucursal(productosItems.getIdempresasucursal());
+ 	    		productoItem.getPrecio().setIdusuariocrea(productosItems.getIdUsuario());
+ 	    		productoItem.getPrecio().setIdusuariomodifica(productosItems.getIdUsuario());
+ 	    		productoItem.getPrecio().setIplog(productosItems.getIplog());
+ 	    		
+ 	    		
+ 	    		productoItem.getSaldo().setFecharegistro(OffsetDateTime.now());
+ 	    		productoItem.getSaldo().setFechamodificacion(OffsetDateTime.now());
+ 	    		productoItem.getSaldo().setIdempresasucursal(productosItems.getIdempresasucursal());
+ 	    		productoItem.getSaldo().setIdusuariocrea(productosItems.getIdUsuario());
+ 	    		productoItem.getSaldo().setIdusuariomodifica(productosItems.getIdUsuario());
+ 	    		productoItem.getSaldo().setIplog(productosItems.getIplog());
+ 	    		productoItem.getSaldo().setIdbodega(productosItems.getIdBodega());
+ 	    		
+ 	    		
+ 	    		// GUARDO EL PRODUCTO
+ 	    		final Producto producto = new Producto();
+ 	            mapToEntityProducto(productoItem.getProducto(), producto);
+ 	            productoRepository.save(producto).getIdproducto();
+ 	            productoItem.getItem().setIdproducto(producto.getIdproducto());
+ 	            //GUARDO EL ITEM
+ 	            final Item item = new Item();
+ 	            mapToEntity(productoItem.getItem(), item);
+ 	            itemRepository.save(item).getIditem();
+ 	            productoItem.getProducto().setIdproducto(producto.getIdproducto());
+ 	            productoItem.getItem().setIditem(item.getIditem());
+ 	            //GUARDO EL PRECIO
+ 	           final Detalleprecio detalleprecio = new Detalleprecio();
+ 	           productoItem.getPrecio().setIditem(item.getIditem());
+ 	           mapToEntityPrecio(productoItem.getPrecio(), detalleprecio);
+ 	           detalleprecioRepository.save(detalleprecio).getIddetalleprecio();
+ 	           productoItem.getPrecio().setIddetalleprecio(detalleprecio.getIddetalleprecio());
+ 	           //GUARDO EL SALDO
+ 	           productoItem.getSaldo().setIditem(item.getIditem());
+ 	           final Saldobodegaitem saldobodegaitem = new Saldobodegaitem();
+ 	           mapToEntitySaldo(productoItem.getSaldo(), saldobodegaitem);
+ 	           saldobodegaitemRepository.save(saldobodegaitem).getIdsaldobodegaitem();
+ 	           productoItem.getSaldo().setIdsaldobodegaitem(saldobodegaitem.getIdsaldobodegaitem());
+ 	           //GUARDAR EL MOVIMIENTO EN LA BODEGA
+ 	           
+ 	          MovimientobodegaitemDTO movimientoDTO =new MovimientobodegaitemDTO();
+ 	         movimientoDTO.setDescripciontipomovimiento(null);
+		 	 movimientoDTO.setDescripcion("CARGA INICIAL");
+		 	 movimientoDTO.setCantidad(saldobodegaitem.getSaldo());
+		 	 movimientoDTO.setSaldo(saldobodegaitem.getSaldo());
+		 	 movimientoDTO.setPreciounitario(detalleprecio.getPrecioventa());
+		 	 movimientoDTO.setPreciocosto(detalleprecio.getPreciocosto());
+		 	 movimientoDTO.setPrecioinventario(new BigDecimal("0"));
+		 	 movimientoDTO.setTotal(new BigDecimal("0"));
+		 	 movimientoDTO.setEstado("ACT");
+			 movimientoDTO.setIdempresasucursal(productosItems.getIdempresasucursal());
+			 movimientoDTO.setFecharegistro(OffsetDateTime.now());
+			 movimientoDTO.setFechamodificacion(OffsetDateTime.now());
+			 movimientoDTO.setIdusuariocrea(productosItems.getIdUsuario());
+			 movimientoDTO.setIdusuariomodifica(productosItems.getIdUsuario());
+			 movimientoDTO.setIplog(productosItems.getIplog());
+			 movimientoDTO.setIddetalleorden(null);
+			 movimientoDTO.setIdsaldobodegaitem(saldobodegaitem.getIdsaldobodegaitem());
+			 movimientoDTO.setIdtipomovimiento(new Long(1) );
+ 	          
+ 	          final Movimientobodegaitem movimientobodegaitem = new Movimientobodegaitem();
+ 	          
+ 	          mapToEntityMovimiento(movimientoDTO,movimientobodegaitem);
+ 	          movimientobodegaitemRepository.save(movimientobodegaitem).getIdmovimientobodegaitem();
+ 	           
+ 	           //CARGA INICIAL MOVIMIENTO 1
+ 	           
+ 	    	}
+ 			 
+ 		 }
+ 		
+ 		
+ 		vl_return.setCorrectProcess(true);
+ 		vl_return.setData(productosItems);
+ 		vl_return.setMessage("Datos registrados");
+ 		
+     	return vl_return;
+     	
+ 		
+			
+ 	} catch (Exception err) {
+         return ExceptionHandling.get(err);
+     }
+ 	
+ }
+
+
+ 
+ 
+
+    private ItemDTO mapToDTO(final Item item, final ItemDTO itemDTO) {
+        itemDTO.setIditem(item.getIditem());
+        itemDTO.setIdmodelo(item.getIdmodelo());
+        itemDTO.setCodigointerno(item.getCodigointerno());
+        itemDTO.setCodigoexterno(item.getCodigoexterno());
+        itemDTO.setNombre(item.getNombre());
+        itemDTO.setDescripcion(item.getDescripcion());
+        itemDTO.setCaracteristica(item.getCaracteristica());
+        itemDTO.setMedida(item.getMedida());
+        itemDTO.setCantidadminimamayoreo(item.getCantidadminimamayoreo());
+        itemDTO.setAplicapromocion(item.getAplicapromocion());
+        itemDTO.setEstado(item.getEstado());
+        itemDTO.setIdempresasucursal(item.getIdempresasucursal());
+        itemDTO.setFecharegistro(item.getFecharegistro());
+        itemDTO.setFechamodificacion(item.getFechamodificacion());
+        itemDTO.setIdusuariocrea(item.getIdusuariocrea());
+        itemDTO.setIdusuariomodifica(item.getIdusuariomodifica());
+        itemDTO.setIplog(item.getIplog());
+        itemDTO.setIdmarca(item.getIdmarca() == null ? null : item.getIdmarca().getIdmarca());
+        itemDTO.setIdproducto(item.getIdproducto() == null ? null : item.getIdproducto().getIdproducto());
+        return itemDTO;
+    }
+
+    private Item mapToEntity(final ItemDTO itemDTO, final Item item) {
+        item.setIdmodelo(itemDTO.getIdmodelo());
+        item.setCodigointerno(itemDTO.getCodigointerno());
+        item.setCodigoexterno(itemDTO.getCodigoexterno());
+        item.setNombre(itemDTO.getNombre());
+        item.setDescripcion(itemDTO.getDescripcion());
+        item.setCaracteristica(itemDTO.getCaracteristica());
+        item.setMedida(itemDTO.getMedida());
+        item.setCantidadminimamayoreo(itemDTO.getCantidadminimamayoreo());
+        item.setAplicapromocion(itemDTO.getAplicapromocion());
+        item.setEstado(itemDTO.getEstado());
+        item.setIdempresasucursal(itemDTO.getIdempresasucursal());
+        item.setFecharegistro(itemDTO.getFecharegistro());
+        item.setFechamodificacion(itemDTO.getFechamodificacion());
+        item.setIdusuariocrea(itemDTO.getIdusuariocrea());
+        item.setIdusuariomodifica(itemDTO.getIdusuariomodifica());
+        item.setIplog(itemDTO.getIplog());
+        final Marca idmarca = itemDTO.getIdmarca() == null ? null : marcaRepository.findById(itemDTO.getIdmarca())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idmarca not found"));
+        item.setIdmarca(idmarca);
+        final Producto idproducto = itemDTO.getIdproducto() == null ? null : productoRepository.findById(itemDTO.getIdproducto())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idproducto not found"));
+        item.setIdproducto(idproducto);
+        return item;
+    }
+    
+    private Producto mapToEntityProducto(final ProductoDTO productoDTO, final Producto producto) {
+        producto.setIdsubcategoria(productoDTO.getIdsubcategoria());
+        producto.setCodigo(productoDTO.getCodigo());
+        producto.setNombre(productoDTO.getNombre());
+        producto.setDescripcion(productoDTO.getDescripcion());
+        producto.setSecuencial(productoDTO.getSecuencial());
+        producto.setAplicaiva(productoDTO.getAplicaiva());
+        producto.setAplicadescuento(productoDTO.getAplicadescuento());
+        producto.setEstado(productoDTO.getEstado());
+        producto.setIdempresasucursal(productoDTO.getIdempresasucursal());
+        producto.setFecharegistro( OffsetDateTime.parse( productoDTO.getFecharegistro()));
+        producto.setFechamodificacion( OffsetDateTime.parse( productoDTO.getFechamodificacion()));
+        producto.setIdusuariocrea(productoDTO.getIdusuariocrea());
+        producto.setIdusuariomodifica(productoDTO.getIdusuariomodifica());
+        producto.setIplog(productoDTO.getIplog());
+        final Categoria idcategoria = productoDTO.getIdcategoria() == null ? null : categoriaRepository.findById(productoDTO.getIdcategoria())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idcategoria not found"));
+        producto.setIdcategoria(idcategoria);
+        final Empresa idempresa = productoDTO.getIdempresa() == null ? null : empresaRepository.findById(productoDTO.getIdempresa())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idempresa not found"));
+        producto.setIdempresa(idempresa);
+        final Tipoproducto idtipoproducto = productoDTO.getIdtipoproducto() == null ? null : tipoproductoRepository.findById(productoDTO.getIdtipoproducto())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idtipoproducto not found"));
+        producto.setIdtipoproducto(idtipoproducto);
+        final Unidadmedida idunidadmedida = productoDTO.getIdunidadmedida() == null ? null : unidadmedidaRepository.findById(productoDTO.getIdunidadmedida())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idunidadmedida not found"));
+        producto.setIdunidadmedida(idunidadmedida);
+        return producto;
+    }
+    
+    private Detalleprecio mapToEntityPrecio(final DetalleprecioDTO detalleprecioDTO,
+            final Detalleprecio detalleprecio) {
+        detalleprecio.setPreciocosto(detalleprecioDTO.getPreciocosto());
+        detalleprecio.setPrecioventa(detalleprecioDTO.getPrecioventa());
+        detalleprecio.setPreciomayoreo(detalleprecioDTO.getPreciomayoreo());
+        detalleprecio.setPreciopromocion(detalleprecioDTO.getPreciopromocion());
+        detalleprecio.setCantidadpormayor(detalleprecioDTO.getCantidadpormayor());
+        detalleprecio.setComentario(detalleprecioDTO.getComentario());
+        detalleprecio.setFechainicio(detalleprecioDTO.getFechainicio());
+        detalleprecio.setFechafin(detalleprecioDTO.getFechafin());
+        detalleprecio.setAplicapromocion(detalleprecioDTO.getAplicapromocion());
+        detalleprecio.setFechainiciopromocion(detalleprecioDTO.getFechainiciopromocion());
+        detalleprecio.setFechafinpromocion(detalleprecioDTO.getFechafinpromocion());
+        detalleprecio.setEstado(detalleprecioDTO.getEstado());
+        detalleprecio.setIdempresasucursal(detalleprecioDTO.getIdempresasucursal());
+        detalleprecio.setFecharegistro(detalleprecioDTO.getFecharegistro());
+        detalleprecio.setFechamodificacion(detalleprecioDTO.getFechamodificacion());
+        detalleprecio.setIdusuariocrea(detalleprecioDTO.getIdusuariocrea());
+        detalleprecio.setIdusuariomodifica(detalleprecioDTO.getIdusuariomodifica());
+        detalleprecio.setIplog(detalleprecioDTO.getIplog());
+        final Item iditem = detalleprecioDTO.getIditem() == null ? null : itemRepository.findById(detalleprecioDTO.getIditem())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "iditem not found"));
+        detalleprecio.setIditem(iditem);
+        return detalleprecio;
+    }
+    
+    private Saldobodegaitem mapToEntitySaldo(final SaldobodegaitemDTO saldobodegaitemDTO,
+            final Saldobodegaitem saldobodegaitem) {
+        saldobodegaitem.setSaldo(saldobodegaitemDTO.getSaldo());
+        saldobodegaitem.setSaldominimo(saldobodegaitemDTO.getSaldominimo());
+        saldobodegaitem.setMailalerta(saldobodegaitemDTO.getMailalerta());
+        saldobodegaitem.setEstado(saldobodegaitemDTO.getEstado());
+        saldobodegaitem.setIdempresasucursal(saldobodegaitemDTO.getIdempresasucursal());
+        saldobodegaitem.setFecharegistro(saldobodegaitemDTO.getFecharegistro());
+        saldobodegaitem.setFechamodificacion(saldobodegaitemDTO.getFechamodificacion());
+        saldobodegaitem.setIdusuariocrea(saldobodegaitemDTO.getIdusuariocrea());
+        saldobodegaitem.setIdusuariomodifica(saldobodegaitemDTO.getIdusuariomodifica());
+        saldobodegaitem.setIplog(saldobodegaitemDTO.getIplog());
+        final Bodega idbodega = saldobodegaitemDTO.getIdbodega() == null ? null : bodegaRepository.findById(saldobodegaitemDTO.getIdbodega())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idbodega not found"));
+        saldobodegaitem.setIdbodega(idbodega);
+        final Item iditem = saldobodegaitemDTO.getIditem() == null ? null : itemRepository.findById(saldobodegaitemDTO.getIditem())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "iditem not found"));
+        saldobodegaitem.setIditem(iditem);
+        return saldobodegaitem;
+    }
+    
+    private Movimientobodegaitem mapToEntityMovimiento(final MovimientobodegaitemDTO movimientobodegaitemDTO,
+            final Movimientobodegaitem movimientobodegaitem) {
+        movimientobodegaitem.setDescripciontipomovimiento(movimientobodegaitemDTO.getDescripciontipomovimiento());
+        movimientobodegaitem.setDescripcion(movimientobodegaitemDTO.getDescripcion());
+        movimientobodegaitem.setCantidad(movimientobodegaitemDTO.getCantidad());
+        movimientobodegaitem.setSaldo(movimientobodegaitemDTO.getSaldo());
+        movimientobodegaitem.setPreciounitario(movimientobodegaitemDTO.getPreciounitario());
+        movimientobodegaitem.setPreciocosto(movimientobodegaitemDTO.getPreciocosto());
+        movimientobodegaitem.setPrecioinventario(movimientobodegaitemDTO.getPrecioinventario());
+        movimientobodegaitem.setTotal(movimientobodegaitemDTO.getTotal());
+        movimientobodegaitem.setEstado(movimientobodegaitemDTO.getEstado());
+        movimientobodegaitem.setIdempresasucursal(movimientobodegaitemDTO.getIdempresasucursal());
+        movimientobodegaitem.setFecharegistro(movimientobodegaitemDTO.getFecharegistro());
+        movimientobodegaitem.setFechamodificacion(movimientobodegaitemDTO.getFechamodificacion());
+        movimientobodegaitem.setIdusuariocrea(movimientobodegaitemDTO.getIdusuariocrea());
+        movimientobodegaitem.setIdusuariomodifica(movimientobodegaitemDTO.getIdusuariomodifica());
+        movimientobodegaitem.setIplog(movimientobodegaitemDTO.getIplog());
+        final Detalleorden iddetalleorden = movimientobodegaitemDTO.getIddetalleorden() == null ? null : null ;
+        movimientobodegaitem.setIddetalleorden(iddetalleorden);
+        final Saldobodegaitem idsaldobodegaitem = movimientobodegaitemDTO.getIdsaldobodegaitem() == null ? null : saldobodegaitemRepository.findById(movimientobodegaitemDTO.getIdsaldobodegaitem())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idsaldobodegaitem not found"));
+        movimientobodegaitem.setIdsaldobodegaitem(idsaldobodegaitem);
+        final Tipomovimiento idtipomovimiento = movimientobodegaitemDTO.getIdtipomovimiento() == null ? null : tipomovimientoRepository.findById(movimientobodegaitemDTO.getIdtipomovimiento())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idtipomovimiento not found"));
+        movimientobodegaitem.setIdtipomovimiento(idtipomovimiento);
+        return movimientobodegaitem;
+    }
+    
+   
+
+}
