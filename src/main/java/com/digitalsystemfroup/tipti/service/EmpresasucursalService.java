@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Empresasucursal;
 import com.digitalsystemfroup.tipti.model.EmpresasucursalDTO;
 import com.digitalsystemfroup.tipti.repos.EmpresaRepository;
 import com.digitalsystemfroup.tipti.repos.EmpresasucursalRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -65,8 +67,8 @@ public class EmpresasucursalService {
         empresasucursalDTO.setTelefono(empresasucursal.getTelefono());
         empresasucursalDTO.setEmail(empresasucursal.getEmail());
         empresasucursalDTO.setEstado(empresasucursal.getEstado());
-        empresasucursalDTO.setFecharegistro(empresasucursal.getFecharegistro());
-        empresasucursalDTO.setFechamodificacion(empresasucursal.getFechamodificacion());
+        empresasucursalDTO.setFecharegistro(empresasucursal.getFecharegistro().toString());
+        empresasucursalDTO.setFechamodificacion(empresasucursal.getFechamodificacion().toString());
         empresasucursalDTO.setIdusuariocrea(empresasucursal.getIdusuariocrea());
         empresasucursalDTO.setIdusuariomodifica(empresasucursal.getIdusuariomodifica());
         empresasucursalDTO.setIplog(empresasucursal.getIplog());
@@ -83,8 +85,8 @@ public class EmpresasucursalService {
         empresasucursal.setTelefono(empresasucursalDTO.getTelefono());
         empresasucursal.setEmail(empresasucursalDTO.getEmail());
         empresasucursal.setEstado(empresasucursalDTO.getEstado());
-        empresasucursal.setFecharegistro(empresasucursalDTO.getFecharegistro());
-        empresasucursal.setFechamodificacion(empresasucursalDTO.getFechamodificacion());
+        empresasucursal.setFecharegistro(OffsetDateTime.parse(empresasucursalDTO.getFecharegistro().toString()));
+        empresasucursal.setFechamodificacion(OffsetDateTime.parse(empresasucursalDTO.getFechamodificacion().toString()));
         empresasucursal.setIdusuariocrea(empresasucursalDTO.getIdusuariocrea());
         empresasucursal.setIdusuariomodifica(empresasucursalDTO.getIdusuariomodifica());
         empresasucursal.setIplog(empresasucursalDTO.getIplog());

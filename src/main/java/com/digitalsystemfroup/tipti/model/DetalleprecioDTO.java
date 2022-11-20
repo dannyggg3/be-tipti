@@ -43,16 +43,16 @@ public class DetalleprecioDTO {
     private String comentario;
 
     @NotNull
-    private OffsetDateTime fechainicio;
+    private String fechainicio;
 
-    private OffsetDateTime fechafin;
+    private String fechafin;
 
     @NotNull
     private Boolean aplicapromocion;
 
-    private OffsetDateTime fechainiciopromocion;
+    private String fechainiciopromocion;
 
-    private OffsetDateTime fechafinpromocion;
+    private String fechafinpromocion;
 
     @NotNull
     @Size(max = 3)
@@ -62,9 +62,9 @@ public class DetalleprecioDTO {
     private Long idempresasucursal;
 
     
-    private OffsetDateTime fecharegistro;
+    private String fecharegistro;
 
-    private OffsetDateTime fechamodificacion;
+    private String fechamodificacion;
 
    
     private Long idusuariocrea;
@@ -135,19 +135,19 @@ public class DetalleprecioDTO {
         this.comentario = comentario;
     }
 
-    public OffsetDateTime getFechainicio() {
+    public String  getFechainicio() {
         return fechainicio;
     }
 
-    public void setFechainicio(final OffsetDateTime fechainicio) {
+    public void setFechainicio(final String fechainicio) {
         this.fechainicio = fechainicio;
     }
 
-    public OffsetDateTime getFechafin() {
+    public String  getFechafin() {
         return fechafin;
     }
 
-    public void setFechafin(final OffsetDateTime fechafin) {
+    public void setFechafin(final String fechafin) {
         this.fechafin = fechafin;
     }
 
@@ -159,19 +159,19 @@ public class DetalleprecioDTO {
         this.aplicapromocion = aplicapromocion;
     }
 
-    public OffsetDateTime getFechainiciopromocion() {
+    public String  getFechainiciopromocion() {
         return fechainiciopromocion;
     }
 
-    public void setFechainiciopromocion(final OffsetDateTime fechainiciopromocion) {
+    public void setFechainiciopromocion(final String fechainiciopromocion) {
         this.fechainiciopromocion = fechainiciopromocion;
     }
 
-    public OffsetDateTime getFechafinpromocion() {
+    public String  getFechafinpromocion() {
         return fechafinpromocion;
     }
 
-    public void setFechafinpromocion(final OffsetDateTime fechafinpromocion) {
+    public void setFechafinpromocion(final String fechafinpromocion) {
         this.fechafinpromocion = fechafinpromocion;
     }
 
@@ -191,19 +191,19 @@ public class DetalleprecioDTO {
         this.idempresasucursal = idempresasucursal;
     }
 
-    public OffsetDateTime getFecharegistro() {
+    public String  getFecharegistro() {
         return fecharegistro;
     }
 
-    public void setFecharegistro(final OffsetDateTime fecharegistro) {
+    public void setFecharegistro(final String fecharegistro) {
         this.fecharegistro = fecharegistro;
     }
 
-    public OffsetDateTime getFechamodificacion() {
+    public String  getFechamodificacion() {
         return fechamodificacion;
     }
 
-    public void setFechamodificacion(final OffsetDateTime fechamodificacion) {
+    public void setFechamodificacion(final String fechamodificacion) {
         this.fechamodificacion = fechamodificacion;
     }
 

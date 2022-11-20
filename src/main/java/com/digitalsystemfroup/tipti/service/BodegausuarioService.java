@@ -7,6 +7,8 @@ import com.digitalsystemfroup.tipti.model.BodegausuarioDTO;
 import com.digitalsystemfroup.tipti.repos.BodegaRepository;
 import com.digitalsystemfroup.tipti.repos.BodegausuarioRepository;
 import com.digitalsystemfroup.tipti.repos.UsuarioRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -65,8 +67,8 @@ public class BodegausuarioService {
         bodegausuarioDTO.setDescripcion(bodegausuario.getDescripcion());
         bodegausuarioDTO.setEstado(bodegausuario.getEstado());
         bodegausuarioDTO.setIdempresasucursal(bodegausuario.getIdempresasucursal());
-        bodegausuarioDTO.setFecharegistro(bodegausuario.getFecharegistro());
-        bodegausuarioDTO.setFechamodificacion(bodegausuario.getFechamodificacion());
+        bodegausuarioDTO.setFecharegistro(bodegausuario.getFecharegistro().toString());
+        bodegausuarioDTO.setFechamodificacion(bodegausuario.getFechamodificacion().toString());
         bodegausuarioDTO.setIdusuariocrea(bodegausuario.getIdusuariocrea());
         bodegausuarioDTO.setIdusuariomodifica(bodegausuario.getIdusuariomodifica());
         bodegausuarioDTO.setIplog(bodegausuario.getIplog());
@@ -80,8 +82,8 @@ public class BodegausuarioService {
         bodegausuario.setDescripcion(bodegausuarioDTO.getDescripcion());
         bodegausuario.setEstado(bodegausuarioDTO.getEstado());
         bodegausuario.setIdempresasucursal(bodegausuarioDTO.getIdempresasucursal());
-        bodegausuario.setFecharegistro(bodegausuarioDTO.getFecharegistro());
-        bodegausuario.setFechamodificacion(bodegausuarioDTO.getFechamodificacion());
+        bodegausuario.setFecharegistro(OffsetDateTime.parse(bodegausuarioDTO.getFecharegistro().toString()));
+        bodegausuario.setFechamodificacion(OffsetDateTime.parse(bodegausuarioDTO.getFechamodificacion().toString()));
         bodegausuario.setIdusuariocrea(bodegausuarioDTO.getIdusuariocrea());
         bodegausuario.setIdusuariomodifica(bodegausuarioDTO.getIdusuariomodifica());
         bodegausuario.setIplog(bodegausuarioDTO.getIplog());

@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Unidadmedida;
 import com.digitalsystemfroup.tipti.model.UnidadmedidaDTO;
 import com.digitalsystemfroup.tipti.repos.UnidadmedidaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -58,8 +60,8 @@ public class UnidadmedidaService {
         unidadmedidaDTO.setDescripcion(unidadmedida.getDescripcion());
         unidadmedidaDTO.setEstado(unidadmedida.getEstado());
         unidadmedidaDTO.setIdempresasucursal(unidadmedida.getIdempresasucursal());
-        unidadmedidaDTO.setFecharegistro(unidadmedida.getFecharegistro());
-        unidadmedidaDTO.setFechamodificacion(unidadmedida.getFechamodificacion());
+        unidadmedidaDTO.setFecharegistro(unidadmedida.getFecharegistro().toString());
+        unidadmedidaDTO.setFechamodificacion(unidadmedida.getFechamodificacion().toString());
         unidadmedidaDTO.setIdusuariocrea(unidadmedida.getIdusuariocrea());
         unidadmedidaDTO.setIdusuariomodifica(unidadmedida.getIdusuariomodifica());
         unidadmedidaDTO.setIplog(unidadmedida.getIplog());
@@ -73,8 +75,8 @@ public class UnidadmedidaService {
         unidadmedida.setDescripcion(unidadmedidaDTO.getDescripcion());
         unidadmedida.setEstado(unidadmedidaDTO.getEstado());
         unidadmedida.setIdempresasucursal(unidadmedidaDTO.getIdempresasucursal());
-        unidadmedida.setFecharegistro(unidadmedidaDTO.getFecharegistro());
-        unidadmedida.setFechamodificacion(unidadmedidaDTO.getFechamodificacion());
+        unidadmedida.setFecharegistro(OffsetDateTime.parse(unidadmedidaDTO.getFecharegistro().toString()));
+        unidadmedida.setFechamodificacion(OffsetDateTime.parse(unidadmedidaDTO.getFechamodificacion().toString()));
         unidadmedida.setIdusuariocrea(unidadmedidaDTO.getIdusuariocrea());
         unidadmedida.setIdusuariomodifica(unidadmedidaDTO.getIdusuariomodifica());
         unidadmedida.setIplog(unidadmedidaDTO.getIplog());

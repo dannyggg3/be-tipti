@@ -11,6 +11,8 @@ import com.digitalsystemfroup.tipti.repos.EmpresaRepository;
 import com.digitalsystemfroup.tipti.repos.EmpresasucursalRepository;
 import com.digitalsystemfroup.tipti.repos.PersonaRepository;
 import com.digitalsystemfroup.tipti.repos.TipobodegaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -82,8 +84,8 @@ public class BodegaService {
         bodegaDTO.setTelefono(bodega.getTelefono());
         bodegaDTO.setUbicaciongeogafica(bodega.getUbicaciongeogafica());
         bodegaDTO.setEstado(bodega.getEstado());
-        bodegaDTO.setFecharegistro(bodega.getFecharegistro());
-        bodegaDTO.setFechamodificacion(bodega.getFechamodificacion());
+        bodegaDTO.setFecharegistro(bodega.getFecharegistro().toString());
+        bodegaDTO.setFechamodificacion(bodega.getFechamodificacion().toString());
         bodegaDTO.setIdusuariocrea(bodega.getIdusuariocrea());
         bodegaDTO.setIdusuariomodifica(bodega.getIdusuariomodifica());
         bodegaDTO.setIplog(bodega.getIplog());
@@ -105,8 +107,8 @@ public class BodegaService {
         bodega.setTelefono(bodegaDTO.getTelefono());
         bodega.setUbicaciongeogafica(bodegaDTO.getUbicaciongeogafica());
         bodega.setEstado(bodegaDTO.getEstado());
-        bodega.setFecharegistro(bodegaDTO.getFecharegistro());
-        bodega.setFechamodificacion(bodegaDTO.getFechamodificacion());
+        bodega.setFecharegistro(OffsetDateTime.parse(bodegaDTO.getFecharegistro().toString()));
+        bodega.setFechamodificacion(OffsetDateTime.parse(bodegaDTO.getFechamodificacion().toString()));
         bodega.setIdusuariocrea(bodegaDTO.getIdusuariocrea());
         bodega.setIdusuariomodifica(bodegaDTO.getIdusuariomodifica());
         bodega.setIplog(bodegaDTO.getIplog());

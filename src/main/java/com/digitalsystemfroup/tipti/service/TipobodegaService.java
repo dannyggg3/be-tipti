@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Tipobodega;
 import com.digitalsystemfroup.tipti.model.TipobodegaDTO;
 import com.digitalsystemfroup.tipti.repos.TipobodegaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -57,8 +59,8 @@ public class TipobodegaService {
         tipobodegaDTO.setCodigo(tipobodega.getCodigo());
         tipobodegaDTO.setEstado(tipobodega.getEstado());
         tipobodegaDTO.setIdempresasucursal(tipobodega.getIdempresasucursal());
-        tipobodegaDTO.setFecharegistro(tipobodega.getFecharegistro());
-        tipobodegaDTO.setFechamodificacion(tipobodega.getFechamodificacion());
+        tipobodegaDTO.setFecharegistro(tipobodega.getFecharegistro().toString());
+        tipobodegaDTO.setFechamodificacion(tipobodega.getFechamodificacion().toString());
         tipobodegaDTO.setIdusuariocrea(tipobodega.getIdusuariocrea());
         tipobodegaDTO.setIdusuariomodifica(tipobodega.getIdusuariomodifica());
         tipobodegaDTO.setIplog(tipobodega.getIplog());
@@ -71,8 +73,8 @@ public class TipobodegaService {
         tipobodega.setCodigo(tipobodegaDTO.getCodigo());
         tipobodega.setEstado(tipobodegaDTO.getEstado());
         tipobodega.setIdempresasucursal(tipobodegaDTO.getIdempresasucursal());
-        tipobodega.setFecharegistro(tipobodegaDTO.getFecharegistro());
-        tipobodega.setFechamodificacion(tipobodegaDTO.getFechamodificacion());
+        tipobodega.setFecharegistro(OffsetDateTime.parse(tipobodegaDTO.getFecharegistro().toString()));
+        tipobodega.setFechamodificacion(OffsetDateTime.parse(tipobodegaDTO.getFechamodificacion().toString()));
         tipobodega.setIdusuariocrea(tipobodegaDTO.getIdusuariocrea());
         tipobodega.setIdusuariomodifica(tipobodegaDTO.getIdusuariomodifica());
         tipobodega.setIplog(tipobodegaDTO.getIplog());

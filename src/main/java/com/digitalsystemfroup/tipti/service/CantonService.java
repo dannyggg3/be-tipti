@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Provincia;
 import com.digitalsystemfroup.tipti.model.CantonDTO;
 import com.digitalsystemfroup.tipti.repos.CantonRepository;
 import com.digitalsystemfroup.tipti.repos.ProvinciaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -62,8 +64,8 @@ public class CantonService {
         cantonDTO.setCodigozip(canton.getCodigozip());
         cantonDTO.setEstado(canton.getEstado());
         cantonDTO.setIdempresasucursal(canton.getIdempresasucursal());
-        cantonDTO.setFecharegistro(canton.getFecharegistro());
-        cantonDTO.setFechamodificacion(canton.getFechamodificacion());
+        cantonDTO.setFecharegistro(canton.getFecharegistro().toString());
+        cantonDTO.setFechamodificacion(canton.getFechamodificacion().toString());
         cantonDTO.setIdusuariocrea(canton.getIdusuariocrea());
         cantonDTO.setIdusuariomodifica(canton.getIdusuariomodifica());
         cantonDTO.setIplog(canton.getIplog());
@@ -77,8 +79,8 @@ public class CantonService {
         canton.setCodigozip(cantonDTO.getCodigozip());
         canton.setEstado(cantonDTO.getEstado());
         canton.setIdempresasucursal(cantonDTO.getIdempresasucursal());
-        canton.setFecharegistro(cantonDTO.getFecharegistro());
-        canton.setFechamodificacion(cantonDTO.getFechamodificacion());
+        canton.setFecharegistro(OffsetDateTime.parse(cantonDTO.getFecharegistro().toString()));
+        canton.setFechamodificacion(OffsetDateTime.parse(cantonDTO.getFechamodificacion().toString()));
         canton.setIdusuariocrea(cantonDTO.getIdusuariocrea());
         canton.setIdusuariomodifica(cantonDTO.getIdusuariomodifica());
         canton.setIplog(cantonDTO.getIplog());

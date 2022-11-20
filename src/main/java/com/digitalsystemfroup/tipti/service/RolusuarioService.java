@@ -7,6 +7,8 @@ import com.digitalsystemfroup.tipti.model.RolusuarioDTO;
 import com.digitalsystemfroup.tipti.repos.RolRepository;
 import com.digitalsystemfroup.tipti.repos.RolusuarioRepository;
 import com.digitalsystemfroup.tipti.repos.UsuarioRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -65,8 +67,8 @@ public class RolusuarioService {
         rolusuarioDTO.setDescripcion(rolusuario.getDescripcion());
         rolusuarioDTO.setEstado(rolusuario.getEstado());
         rolusuarioDTO.setIdempresasucursal(rolusuario.getIdempresasucursal());
-        rolusuarioDTO.setFecharegistro(rolusuario.getFecharegistro());
-        rolusuarioDTO.setFechamodificacion(rolusuario.getFechamodificacion());
+        rolusuarioDTO.setFecharegistro(rolusuario.getFecharegistro().toString());
+        rolusuarioDTO.setFechamodificacion(rolusuario.getFechamodificacion().toString());
         rolusuarioDTO.setIdusuariocrea(rolusuario.getIdusuariocrea());
         rolusuarioDTO.setIdusuariomodifica(rolusuario.getIdusuariomodifica());
         rolusuarioDTO.setIplog(rolusuario.getIplog());
@@ -80,8 +82,8 @@ public class RolusuarioService {
         rolusuario.setDescripcion(rolusuarioDTO.getDescripcion());
         rolusuario.setEstado(rolusuarioDTO.getEstado());
         rolusuario.setIdempresasucursal(rolusuarioDTO.getIdempresasucursal());
-        rolusuario.setFecharegistro(rolusuarioDTO.getFecharegistro());
-        rolusuario.setFechamodificacion(rolusuarioDTO.getFechamodificacion());
+        rolusuario.setFecharegistro(OffsetDateTime.parse(rolusuarioDTO.getFecharegistro().toString()));
+        rolusuario.setFechamodificacion(OffsetDateTime.parse(rolusuarioDTO.getFechamodificacion().toString()));
         rolusuario.setIdusuariocrea(rolusuarioDTO.getIdusuariocrea());
         rolusuario.setIdusuariomodifica(rolusuarioDTO.getIdusuariomodifica());
         rolusuario.setIplog(rolusuarioDTO.getIplog());

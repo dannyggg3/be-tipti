@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Parametro;
 import com.digitalsystemfroup.tipti.model.ParametroDTO;
 import com.digitalsystemfroup.tipti.repos.EmpresaRepository;
 import com.digitalsystemfroup.tipti.repos.ParametroRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -63,8 +65,8 @@ public class ParametroService {
         parametroDTO.setTipodato(parametro.getTipodato());
         parametroDTO.setEstado(parametro.getEstado());
         parametroDTO.setIdempresasucursal(parametro.getIdempresasucursal());
-        parametroDTO.setFecharegistro(parametro.getFecharegistro());
-        parametroDTO.setFechamodificacion(parametro.getFechamodificacion());
+        parametroDTO.setFecharegistro(parametro.getFecharegistro().toString());
+        parametroDTO.setFechamodificacion(parametro.getFechamodificacion().toString());
         parametroDTO.setIdusuariocrea(parametro.getIdusuariocrea());
         parametroDTO.setIdusuariomodifica(parametro.getIdusuariomodifica());
         parametroDTO.setIplog(parametro.getIplog());
@@ -79,8 +81,8 @@ public class ParametroService {
         parametro.setTipodato(parametroDTO.getTipodato());
         parametro.setEstado(parametroDTO.getEstado());
         parametro.setIdempresasucursal(parametroDTO.getIdempresasucursal());
-        parametro.setFecharegistro(parametroDTO.getFecharegistro());
-        parametro.setFechamodificacion(parametroDTO.getFechamodificacion());
+        parametro.setFecharegistro(OffsetDateTime.parse(parametroDTO.getFecharegistro().toString()));
+        parametro.setFechamodificacion(OffsetDateTime.parse(parametroDTO.getFechamodificacion().toString()));
         parametro.setIdusuariocrea(parametroDTO.getIdusuariocrea());
         parametro.setIdusuariomodifica(parametroDTO.getIdusuariomodifica());
         parametro.setIplog(parametroDTO.getIplog());

@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Tipocatalogo;
 import com.digitalsystemfroup.tipti.model.TipocatalogoDTO;
 import com.digitalsystemfroup.tipti.repos.TipocatalogoRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -59,8 +61,8 @@ public class TipocatalogoService {
         tipocatalogoDTO.setSeleccionable(tipocatalogo.getSeleccionable());
         tipocatalogoDTO.setEstado(tipocatalogo.getEstado());
         tipocatalogoDTO.setIdempresasucursal(tipocatalogo.getIdempresasucursal());
-        tipocatalogoDTO.setFecharegistro(tipocatalogo.getFecharegistro());
-        tipocatalogoDTO.setFechamodificacion(tipocatalogo.getFechamodificacion());
+        tipocatalogoDTO.setFecharegistro(tipocatalogo.getFecharegistro().toString());
+        tipocatalogoDTO.setFechamodificacion(tipocatalogo.getFechamodificacion().toString());
         tipocatalogoDTO.setIdusuariocrea(tipocatalogo.getIdusuariocrea());
         tipocatalogoDTO.setIdusuariomodifica(tipocatalogo.getIdusuariomodifica());
         tipocatalogoDTO.setIplog(tipocatalogo.getIplog());
@@ -75,8 +77,8 @@ public class TipocatalogoService {
         tipocatalogo.setSeleccionable(tipocatalogoDTO.getSeleccionable());
         tipocatalogo.setEstado(tipocatalogoDTO.getEstado());
         tipocatalogo.setIdempresasucursal(tipocatalogoDTO.getIdempresasucursal());
-        tipocatalogo.setFecharegistro(tipocatalogoDTO.getFecharegistro());
-        tipocatalogo.setFechamodificacion(tipocatalogoDTO.getFechamodificacion());
+        tipocatalogo.setFecharegistro(OffsetDateTime.parse(tipocatalogoDTO.getFecharegistro().toString()));
+        tipocatalogo.setFechamodificacion(OffsetDateTime.parse(tipocatalogoDTO.getFechamodificacion().toString()));
         tipocatalogo.setIdusuariocrea(tipocatalogoDTO.getIdusuariocrea());
         tipocatalogo.setIdusuariomodifica(tipocatalogoDTO.getIdusuariomodifica());
         tipocatalogo.setIplog(tipocatalogoDTO.getIplog());

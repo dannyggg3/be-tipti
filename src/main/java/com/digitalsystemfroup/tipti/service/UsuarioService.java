@@ -127,13 +127,13 @@ public class UsuarioService {
                     		 vl_listUsuario.get(0).getTiempovigenciaclave(),
                     		 vl_listUsuario.get(0).getCaducaclave(),
                     		 vl_listUsuario.get(0).getActivado(),
-                    		 vl_listUsuario.get(0).getFechaactivacion(),
+                    		 vl_listUsuario.get(0).getFechaactivacion().toString(),
                     		 vl_listUsuario.get(0).getCodigo(),
                     		 vl_listUsuario.get(0).getEmail(),
                     		 vl_listUsuario.get(0).getEstado(),
                     		 vl_listUsuario.get(0).getIdempresasucursal(),
-                    		 vl_listUsuario.get(0).getFecharegistro(),
-                    		 vl_listUsuario.get(0).getFechamodificacion(),
+                    		 vl_listUsuario.get(0).getFecharegistro().toString(),
+                    		 vl_listUsuario.get(0).getFechamodificacion().toString(),
                     		 vl_listUsuario.get(0).getIdusuariocrea(),
                     		 vl_listUsuario.get(0).getIdusuariomodifica(),
                     		 vl_listUsuario.get(0).getIplog(),
@@ -197,9 +197,9 @@ public class UsuarioService {
     		 usuario.setDescripcion("");
     		 usuario.setEmail(user.getPersona().getEmail());
     		 usuario.setEstado("ACT");
-    		 usuario.setFechaactivacion(OffsetDateTime.now());
-    		 usuario.setFechamodificacion(OffsetDateTime.now());
-    		 usuario.setFecharegistro(OffsetDateTime.now());
+    		 usuario.setFechaactivacion(OffsetDateTime.now().toString());
+    		 usuario.setFechamodificacion(OffsetDateTime.now().toString());
+    		 usuario.setFecharegistro(OffsetDateTime.now().toString());
     		 usuario.setIdempresa(user.getIdempresa());
     		 usuario.setIdpersona(persona.getIdpersona());
     		 usuario.setIdempresasucursal(user.getPersona().getIdempresasucursal());
@@ -219,8 +219,8 @@ public class UsuarioService {
     	     usuariorol.setDescripcion("USUARIO");
     	     usuariorol.setEstado("ACT");
     	     usuariorol.setIdempresasucursal(persona.getIdempresasucursal());
-    	     usuariorol.setFecharegistro(OffsetDateTime.now());
-    	     usuariorol.setFechamodificacion(OffsetDateTime.now());
+    	     usuariorol.setFecharegistro(OffsetDateTime.now().toString());
+    	     usuariorol.setFechamodificacion(OffsetDateTime.now().toString());
     	     usuariorol.setIdusuariocrea(user.getIdusuario());
     	     usuariorol.setIdusuariomodifica(user.getIdusuario());
     	     usuariorol.setIplog(user.getIplog());
@@ -258,13 +258,13 @@ public class UsuarioService {
         usuarioDTO.setTiempovigenciaclave(usuario.getTiempovigenciaclave());
         usuarioDTO.setCaducaclave(usuario.getCaducaclave());
         usuarioDTO.setActivado(usuario.getActivado());
-        usuarioDTO.setFechaactivacion(usuario.getFechaactivacion());
+        usuarioDTO.setFechaactivacion(usuario.getFechaactivacion().toString());
         usuarioDTO.setCodigo(usuario.getCodigo());
         usuarioDTO.setEmail(usuario.getEmail());
         usuarioDTO.setEstado(usuario.getEstado());
         usuarioDTO.setIdempresasucursal(usuario.getIdempresasucursal());
-        usuarioDTO.setFecharegistro(usuario.getFecharegistro());
-        usuarioDTO.setFechamodificacion(usuario.getFechamodificacion());
+        usuarioDTO.setFecharegistro(usuario.getFecharegistro().toString());
+        usuarioDTO.setFechamodificacion(usuario.getFechamodificacion().toString());
         usuarioDTO.setIdusuariocrea(usuario.getIdusuariocrea());
         usuarioDTO.setIdusuariomodifica(usuario.getIdusuariomodifica());
         usuarioDTO.setIplog(usuario.getIplog());
@@ -280,13 +280,13 @@ public class UsuarioService {
         usuario.setTiempovigenciaclave(usuarioDTO.getTiempovigenciaclave());
         usuario.setCaducaclave(usuarioDTO.getCaducaclave());
         usuario.setActivado(usuarioDTO.getActivado());
-        usuario.setFechaactivacion(usuarioDTO.getFechaactivacion());
+        usuario.setFechaactivacion(OffsetDateTime.parse(usuarioDTO.getFechaactivacion().toString()));
         usuario.setCodigo(usuarioDTO.getCodigo());
         usuario.setEmail(usuarioDTO.getEmail());
         usuario.setEstado(usuarioDTO.getEstado());
         usuario.setIdempresasucursal(usuarioDTO.getIdempresasucursal());
-        usuario.setFecharegistro(usuarioDTO.getFecharegistro());
-        usuario.setFechamodificacion(usuarioDTO.getFechamodificacion());
+        usuario.setFecharegistro(OffsetDateTime.parse(usuarioDTO.getFecharegistro().toString()));
+        usuario.setFechamodificacion(OffsetDateTime.parse(usuarioDTO.getFechamodificacion().toString()));
         usuario.setIdusuariocrea(usuarioDTO.getIdusuariocrea());
         usuario.setIdusuariomodifica(usuarioDTO.getIdusuariomodifica());
         usuario.setIplog(usuarioDTO.getIplog());
@@ -315,8 +315,8 @@ public class UsuarioService {
         persona.setSexo(personaDTO.getSexo());
         persona.setGenero(personaDTO.getGenero());
         persona.setIdempresasucursal(personaDTO.getIdempresasucursal());
-        persona.setFechamodificacion(personaDTO.getFechamodificacion());
-        persona.setFecharegistro(personaDTO.getFecharegistro());
+        persona.setFechamodificacion(OffsetDateTime.parse(personaDTO.getFechamodificacion().toString()));
+        persona.setFecharegistro(OffsetDateTime.parse(personaDTO.getFecharegistro().toString()));
         persona.setIdusuariocrea(personaDTO.getIdusuariocrea());
         persona.setIplog(personaDTO.getIplog());
         persona.setIdusuariomodifica(personaDTO.getIdusuariomodifica());
@@ -339,8 +339,8 @@ public class UsuarioService {
         rolusuario.setDescripcion(rolusuarioDTO.getDescripcion());
         rolusuario.setEstado(rolusuarioDTO.getEstado());
         rolusuario.setIdempresasucursal(rolusuarioDTO.getIdempresasucursal());
-        rolusuario.setFecharegistro(rolusuarioDTO.getFecharegistro());
-        rolusuario.setFechamodificacion(rolusuarioDTO.getFechamodificacion());
+        rolusuario.setFecharegistro(OffsetDateTime.parse(rolusuarioDTO.getFecharegistro().toString()));
+        rolusuario.setFechamodificacion(OffsetDateTime.parse(rolusuarioDTO.getFechamodificacion().toString()));
         rolusuario.setIdusuariocrea(rolusuarioDTO.getIdusuariocrea());
         rolusuario.setIdusuariomodifica(rolusuarioDTO.getIdusuariomodifica());
         rolusuario.setIplog(rolusuarioDTO.getIplog());

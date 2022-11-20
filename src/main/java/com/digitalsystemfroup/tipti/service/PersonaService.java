@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Persona;
 import com.digitalsystemfroup.tipti.model.PersonaDTO;
 import com.digitalsystemfroup.tipti.repos.PaisRepository;
 import com.digitalsystemfroup.tipti.repos.PersonaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -72,8 +74,8 @@ public class PersonaService {
         personaDTO.setSexo(persona.getSexo());
         personaDTO.setGenero(persona.getGenero());
         personaDTO.setIdempresasucursal(persona.getIdempresasucursal());
-        personaDTO.setFechamodificacion(persona.getFechamodificacion());
-        personaDTO.setFecharegistro(persona.getFecharegistro());
+        personaDTO.setFechamodificacion(persona.getFechamodificacion().toString());
+        personaDTO.setFecharegistro(persona.getFecharegistro().toString());
         personaDTO.setIdusuariocrea(persona.getIdusuariocrea());
         personaDTO.setIplog(persona.getIplog());
         personaDTO.setIdusuariomodifica(persona.getIdusuariomodifica());
@@ -105,8 +107,8 @@ public class PersonaService {
         persona.setSexo(personaDTO.getSexo());
         persona.setGenero(personaDTO.getGenero());
         persona.setIdempresasucursal(personaDTO.getIdempresasucursal());
-        persona.setFechamodificacion(personaDTO.getFechamodificacion());
-        persona.setFecharegistro(personaDTO.getFecharegistro());
+        persona.setFechamodificacion(OffsetDateTime.parse(personaDTO.getFechamodificacion().toString()));
+        persona.setFecharegistro(OffsetDateTime.parse(personaDTO.getFecharegistro().toString()));
         persona.setIdusuariocrea(personaDTO.getIdusuariocrea());
         persona.setIplog(personaDTO.getIplog());
         persona.setIdusuariomodifica(personaDTO.getIdusuariomodifica());

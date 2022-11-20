@@ -144,8 +144,8 @@ public class ItemService {
     	    		
     	    		productoItem.getProducto().setFecharegistro(OffsetDateTime.now().toString());
     	    		productoItem.getProducto().setFechamodificacion(OffsetDateTime.now().toString());
-    	    		productoItem.getItem().setFecharegistro(OffsetDateTime.now());
-    	    		productoItem.getItem().setFechamodificacion(OffsetDateTime.now());
+    	    		productoItem.getItem().setFecharegistro(OffsetDateTime.now().toString());
+    	    		productoItem.getItem().setFechamodificacion(OffsetDateTime.now().toString());
     	    		final Producto producto = new Producto();
     	            mapToEntityProducto(productoItem.getProducto(), producto);
     	            productoRepository.save(producto).getIdproducto();
@@ -198,23 +198,23 @@ public class ItemService {
  	    		productoItem.getProducto().setIdusuariomodifica(productosItems.getIdUsuario());
  	    		productoItem.getProducto().setIplog(productosItems.getIplog());
  	    		
- 	    		productoItem.getItem().setFecharegistro(OffsetDateTime.now());
- 	    		productoItem.getItem().setFechamodificacion(OffsetDateTime.now());
+ 	    		productoItem.getItem().setFecharegistro(OffsetDateTime.now().toString());
+ 	    		productoItem.getItem().setFechamodificacion(OffsetDateTime.now().toString());
  	    		productoItem.getItem().setIdempresasucursal(productosItems.getIdempresasucursal());
  	    		productoItem.getItem().setIdusuariocrea(productosItems.getIdUsuario());
  	    		productoItem.getItem().setIdusuariomodifica(productosItems.getIdUsuario());
  	    		productoItem.getItem().setIplog(productosItems.getIplog());
  	    		
- 	    		productoItem.getPrecio().setFecharegistro(OffsetDateTime.now());
- 	    		productoItem.getPrecio().setFechamodificacion(OffsetDateTime.now());
+ 	    		productoItem.getPrecio().setFecharegistro(OffsetDateTime.now().toString());
+ 	    		productoItem.getPrecio().setFechamodificacion(OffsetDateTime.now().toString());
  	    		productoItem.getPrecio().setIdempresasucursal(productosItems.getIdempresasucursal());
  	    		productoItem.getPrecio().setIdusuariocrea(productosItems.getIdUsuario());
  	    		productoItem.getPrecio().setIdusuariomodifica(productosItems.getIdUsuario());
  	    		productoItem.getPrecio().setIplog(productosItems.getIplog());
  	    		
  	    		
- 	    		productoItem.getSaldo().setFecharegistro(OffsetDateTime.now());
- 	    		productoItem.getSaldo().setFechamodificacion(OffsetDateTime.now());
+ 	    		productoItem.getSaldo().setFecharegistro(OffsetDateTime.now().toString());
+ 	    		productoItem.getSaldo().setFechamodificacion(OffsetDateTime.now().toString());
  	    		productoItem.getSaldo().setIdempresasucursal(productosItems.getIdempresasucursal());
  	    		productoItem.getSaldo().setIdusuariocrea(productosItems.getIdUsuario());
  	    		productoItem.getSaldo().setIdusuariomodifica(productosItems.getIdUsuario());
@@ -258,8 +258,8 @@ public class ItemService {
 		 	 movimientoDTO.setTotal(new BigDecimal("0"));
 		 	 movimientoDTO.setEstado("ACT");
 			 movimientoDTO.setIdempresasucursal(productosItems.getIdempresasucursal());
-			 movimientoDTO.setFecharegistro(OffsetDateTime.now());
-			 movimientoDTO.setFechamodificacion(OffsetDateTime.now());
+			 movimientoDTO.setFecharegistro(OffsetDateTime.now().toString());
+			 movimientoDTO.setFechamodificacion(OffsetDateTime.now().toString());
 			 movimientoDTO.setIdusuariocrea(productosItems.getIdUsuario());
 			 movimientoDTO.setIdusuariomodifica(productosItems.getIdUsuario());
 			 movimientoDTO.setIplog(productosItems.getIplog());
@@ -310,8 +310,8 @@ public class ItemService {
         itemDTO.setAplicapromocion(item.getAplicapromocion());
         itemDTO.setEstado(item.getEstado());
         itemDTO.setIdempresasucursal(item.getIdempresasucursal());
-        itemDTO.setFecharegistro(item.getFecharegistro());
-        itemDTO.setFechamodificacion(item.getFechamodificacion());
+        itemDTO.setFecharegistro(item.getFecharegistro().toString());
+        itemDTO.setFechamodificacion(item.getFechamodificacion().toString());
         itemDTO.setIdusuariocrea(item.getIdusuariocrea());
         itemDTO.setIdusuariomodifica(item.getIdusuariomodifica());
         itemDTO.setIplog(item.getIplog());
@@ -332,8 +332,8 @@ public class ItemService {
         item.setAplicapromocion(itemDTO.getAplicapromocion());
         item.setEstado(itemDTO.getEstado());
         item.setIdempresasucursal(itemDTO.getIdempresasucursal());
-        item.setFecharegistro(itemDTO.getFecharegistro());
-        item.setFechamodificacion(itemDTO.getFechamodificacion());
+        item.setFecharegistro(OffsetDateTime.parse(itemDTO.getFecharegistro().toString()));
+        item.setFechamodificacion(OffsetDateTime.parse(itemDTO.getFechamodificacion().toString()));
         item.setIdusuariocrea(itemDTO.getIdusuariocrea());
         item.setIdusuariomodifica(itemDTO.getIdusuariomodifica());
         item.setIplog(itemDTO.getIplog());
@@ -384,15 +384,15 @@ public class ItemService {
         detalleprecio.setPreciopromocion(detalleprecioDTO.getPreciopromocion());
         detalleprecio.setCantidadpormayor(detalleprecioDTO.getCantidadpormayor());
         detalleprecio.setComentario(detalleprecioDTO.getComentario());
-        detalleprecio.setFechainicio(detalleprecioDTO.getFechainicio());
-        detalleprecio.setFechafin(detalleprecioDTO.getFechafin());
+        detalleprecio.setFechainicio(OffsetDateTime.parse(detalleprecioDTO.getFechainicio().toString()));
+        detalleprecio.setFechafin(OffsetDateTime.parse(detalleprecioDTO.getFechafin().toString()));
         detalleprecio.setAplicapromocion(detalleprecioDTO.getAplicapromocion());
-        detalleprecio.setFechainiciopromocion(detalleprecioDTO.getFechainiciopromocion());
-        detalleprecio.setFechafinpromocion(detalleprecioDTO.getFechafinpromocion());
+        detalleprecio.setFechainiciopromocion(OffsetDateTime.parse(detalleprecioDTO.getFechainiciopromocion().toString()));
+        detalleprecio.setFechafinpromocion(OffsetDateTime.parse(detalleprecioDTO.getFechafinpromocion().toString()));
         detalleprecio.setEstado(detalleprecioDTO.getEstado());
         detalleprecio.setIdempresasucursal(detalleprecioDTO.getIdempresasucursal());
-        detalleprecio.setFecharegistro(detalleprecioDTO.getFecharegistro());
-        detalleprecio.setFechamodificacion(detalleprecioDTO.getFechamodificacion());
+        detalleprecio.setFecharegistro(OffsetDateTime.parse(detalleprecioDTO.getFecharegistro().toString()));
+        detalleprecio.setFechamodificacion(OffsetDateTime.parse(detalleprecioDTO.getFechamodificacion().toString()));
         detalleprecio.setIdusuariocrea(detalleprecioDTO.getIdusuariocrea());
         detalleprecio.setIdusuariomodifica(detalleprecioDTO.getIdusuariomodifica());
         detalleprecio.setIplog(detalleprecioDTO.getIplog());
@@ -409,8 +409,8 @@ public class ItemService {
         saldobodegaitem.setMailalerta(saldobodegaitemDTO.getMailalerta());
         saldobodegaitem.setEstado(saldobodegaitemDTO.getEstado());
         saldobodegaitem.setIdempresasucursal(saldobodegaitemDTO.getIdempresasucursal());
-        saldobodegaitem.setFecharegistro(saldobodegaitemDTO.getFecharegistro());
-        saldobodegaitem.setFechamodificacion(saldobodegaitemDTO.getFechamodificacion());
+        saldobodegaitem.setFecharegistro(OffsetDateTime.parse(saldobodegaitemDTO.getFecharegistro().toString()));
+        saldobodegaitem.setFechamodificacion(OffsetDateTime.parse(saldobodegaitemDTO.getFechamodificacion().toString()));
         saldobodegaitem.setIdusuariocrea(saldobodegaitemDTO.getIdusuariocrea());
         saldobodegaitem.setIdusuariomodifica(saldobodegaitemDTO.getIdusuariomodifica());
         saldobodegaitem.setIplog(saldobodegaitemDTO.getIplog());
@@ -435,8 +435,8 @@ public class ItemService {
         movimientobodegaitem.setTotal(movimientobodegaitemDTO.getTotal());
         movimientobodegaitem.setEstado(movimientobodegaitemDTO.getEstado());
         movimientobodegaitem.setIdempresasucursal(movimientobodegaitemDTO.getIdempresasucursal());
-        movimientobodegaitem.setFecharegistro(movimientobodegaitemDTO.getFecharegistro());
-        movimientobodegaitem.setFechamodificacion(movimientobodegaitemDTO.getFechamodificacion());
+        movimientobodegaitem.setFecharegistro(OffsetDateTime.parse(movimientobodegaitemDTO.getFecharegistro().toString()));
+        movimientobodegaitem.setFechamodificacion(OffsetDateTime.parse(movimientobodegaitemDTO.getFechamodificacion().toString()));
         movimientobodegaitem.setIdusuariocrea(movimientobodegaitemDTO.getIdusuariocrea());
         movimientobodegaitem.setIdusuariomodifica(movimientobodegaitemDTO.getIdusuariomodifica());
         movimientobodegaitem.setIplog(movimientobodegaitemDTO.getIplog());

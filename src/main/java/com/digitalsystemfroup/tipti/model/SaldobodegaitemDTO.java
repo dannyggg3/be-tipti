@@ -24,10 +24,10 @@ public class SaldobodegaitemDTO {
     private Long idempresasucursal;
 
     
-    private OffsetDateTime fecharegistro;
+    private String fecharegistro;
 
     
-    private OffsetDateTime fechamodificacion;
+    private String fechamodificacion;
 
    
     private Long idusuariocrea;
@@ -93,19 +93,19 @@ public class SaldobodegaitemDTO {
         this.idempresasucursal = idempresasucursal;
     }
 
-    public OffsetDateTime getFecharegistro() {
+    public String  getFecharegistro() {
         return fecharegistro;
     }
 
-    public void setFecharegistro(final OffsetDateTime fecharegistro) {
+    public void setFecharegistro(final String fecharegistro) {
         this.fecharegistro = fecharegistro;
     }
 
-    public OffsetDateTime getFechamodificacion() {
+    public String  getFechamodificacion() {
         return fechamodificacion;
     }
 
-    public void setFechamodificacion(final OffsetDateTime fechamodificacion) {
+    public void setFechamodificacion(final String fechamodificacion) {
         this.fechamodificacion = fechamodificacion;
     }
 

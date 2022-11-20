@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Tipocatalogo;
 import com.digitalsystemfroup.tipti.model.CatalogoDTO;
 import com.digitalsystemfroup.tipti.repos.CatalogoRepository;
 import com.digitalsystemfroup.tipti.repos.TipocatalogoRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -62,8 +64,8 @@ public class CatalogoService {
         catalogoDTO.setDescripcion(catalogo.getDescripcion());
         catalogoDTO.setEstado(catalogo.getEstado());
         catalogoDTO.setIdempresasucursal(catalogo.getIdempresasucursal());
-        catalogoDTO.setFecharegistro(catalogo.getFecharegistro());
-        catalogoDTO.setFechamodificacion(catalogo.getFechamodificacion());
+        catalogoDTO.setFecharegistro(catalogo.getFecharegistro().toString());
+        catalogoDTO.setFechamodificacion(catalogo.getFechamodificacion().toString());
         catalogoDTO.setIdusuariocrea(catalogo.getIdusuariocrea());
         catalogoDTO.setIdusuariomodifica(catalogo.getIdusuariomodifica());
         catalogoDTO.setIplog(catalogo.getIplog());
@@ -77,8 +79,8 @@ public class CatalogoService {
         catalogo.setDescripcion(catalogoDTO.getDescripcion());
         catalogo.setEstado(catalogoDTO.getEstado());
         catalogo.setIdempresasucursal(catalogoDTO.getIdempresasucursal());
-        catalogo.setFecharegistro(catalogoDTO.getFecharegistro());
-        catalogo.setFechamodificacion(catalogoDTO.getFechamodificacion());
+        catalogo.setFecharegistro(OffsetDateTime.parse(catalogoDTO.getFecharegistro().toString()));
+        catalogo.setFechamodificacion(OffsetDateTime.parse(catalogoDTO.getFechamodificacion().toString()));
         catalogo.setIdusuariocrea(catalogoDTO.getIdusuariocrea());
         catalogo.setIdusuariomodifica(catalogoDTO.getIdusuariomodifica());
         catalogo.setIplog(catalogoDTO.getIplog());

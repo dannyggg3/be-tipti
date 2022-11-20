@@ -27,7 +27,7 @@ public class UsuarioDTO {
 
     private Boolean activado;
 
-    private OffsetDateTime fechaactivacion;
+    private String fechaactivacion;
 
     @Size(max = 25)
     private String codigo;
@@ -43,10 +43,10 @@ public class UsuarioDTO {
     private Long idempresasucursal;
 
     @NotNull
-    private OffsetDateTime fecharegistro;
+    private String fecharegistro;
 
     @NotNull
-    private OffsetDateTime fechamodificacion;
+    private String fechamodificacion;
 
     @NotNull
     private Long idusuariocrea;
@@ -119,11 +119,11 @@ public class UsuarioDTO {
         this.activado = activado;
     }
 
-    public OffsetDateTime getFechaactivacion() {
+    public String  getFechaactivacion() {
         return fechaactivacion;
     }
 
-    public void setFechaactivacion(final OffsetDateTime fechaactivacion) {
+    public void setFechaactivacion(final String fechaactivacion) {
         this.fechaactivacion = fechaactivacion;
     }
 
@@ -159,19 +159,19 @@ public class UsuarioDTO {
         this.idempresasucursal = idempresasucursal;
     }
 
-    public OffsetDateTime getFecharegistro() {
+    public String  getFecharegistro() {
         return fecharegistro;
     }
 
-    public void setFecharegistro(final OffsetDateTime fecharegistro) {
+    public void setFecharegistro(final String fecharegistro) {
         this.fecharegistro = fecharegistro;
     }
 
-    public OffsetDateTime getFechamodificacion() {
+    public String  getFechamodificacion() {
         return fechamodificacion;
     }
 
-    public void setFechamodificacion(final OffsetDateTime fechamodificacion) {
+    public void setFechamodificacion(final String fechamodificacion) {
         this.fechamodificacion = fechamodificacion;
     }
 

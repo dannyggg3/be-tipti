@@ -7,6 +7,8 @@ import com.digitalsystemfroup.tipti.model.DetalleordenDTO;
 import com.digitalsystemfroup.tipti.repos.DetalleordenRepository;
 import com.digitalsystemfroup.tipti.repos.ItemRepository;
 import com.digitalsystemfroup.tipti.repos.OrdenRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -72,8 +74,8 @@ public class DetalleordenService {
         detalleordenDTO.setTotal(detalleorden.getTotal());
         detalleordenDTO.setEstado(detalleorden.getEstado());
         detalleordenDTO.setIdempresasucursal(detalleorden.getIdempresasucursal());
-        detalleordenDTO.setFecharegistro(detalleorden.getFecharegistro());
-        detalleordenDTO.setFechamodificacion(detalleorden.getFechamodificacion());
+        detalleordenDTO.setFecharegistro(detalleorden.getFecharegistro().toString());
+        detalleordenDTO.setFechamodificacion(detalleorden.getFechamodificacion().toString());
         detalleordenDTO.setIdusuariocrea(detalleorden.getIdusuariocrea());
         detalleordenDTO.setIdusuariomodifica(detalleorden.getIdusuariomodifica());
         detalleordenDTO.setIplog(detalleorden.getIplog());
@@ -94,8 +96,8 @@ public class DetalleordenService {
         detalleorden.setTotal(detalleordenDTO.getTotal());
         detalleorden.setEstado(detalleordenDTO.getEstado());
         detalleorden.setIdempresasucursal(detalleordenDTO.getIdempresasucursal());
-        detalleorden.setFecharegistro(detalleordenDTO.getFecharegistro());
-        detalleorden.setFechamodificacion(detalleordenDTO.getFechamodificacion());
+        detalleorden.setFecharegistro(OffsetDateTime.parse(detalleordenDTO.getFecharegistro().toString()));
+        detalleorden.setFechamodificacion(OffsetDateTime.parse(detalleordenDTO.getFechamodificacion().toString()));
         detalleorden.setIdusuariocrea(detalleordenDTO.getIdusuariocrea());
         detalleorden.setIdusuariomodifica(detalleordenDTO.getIdusuariomodifica());
         detalleorden.setIplog(detalleordenDTO.getIplog());

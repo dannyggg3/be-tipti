@@ -34,7 +34,7 @@ public class OrdenDTO {
     @Size(max = 25)
     private String numerocomprobante;
 
-    private OffsetDateTime fechaemision;
+    private String fechaemision;
 
     @Size(max = 250)
     private String observacion;
@@ -87,9 +87,9 @@ public class OrdenDTO {
     @Schema(type = "string", example = "28.08")
     private BigDecimal total;
 
-    private OffsetDateTime fechavencimiento;
+    private String fechavencimiento;
 
-    private OffsetDateTime fechamaximadescuento;
+    private String fechamaximadescuento;
 
     @NotNull
     @Size(max = 25)
@@ -103,10 +103,10 @@ public class OrdenDTO {
     private Long idempresasucursal;
 
   
-    private OffsetDateTime fecharegistro;
+    private String fecharegistro;
 
    
-    private OffsetDateTime fechamodificacion;
+    private String fechamodificacion;
 
    
     private Long idusuariocrea;
@@ -188,11 +188,11 @@ public class OrdenDTO {
         this.numerocomprobante = numerocomprobante;
     }
 
-    public OffsetDateTime getFechaemision() {
+    public String  getFechaemision() {
         return fechaemision;
     }
 
-    public void setFechaemision(final OffsetDateTime fechaemision) {
+    public void setFechaemision(final String fechaemision) {
         this.fechaemision = fechaemision;
     }
 
@@ -268,19 +268,19 @@ public class OrdenDTO {
         this.total = total;
     }
 
-    public OffsetDateTime getFechavencimiento() {
+    public String  getFechavencimiento() {
         return fechavencimiento;
     }
 
-    public void setFechavencimiento(final OffsetDateTime fechavencimiento) {
+    public void setFechavencimiento(final String fechavencimiento) {
         this.fechavencimiento = fechavencimiento;
     }
 
-    public OffsetDateTime getFechamaximadescuento() {
+    public String  getFechamaximadescuento() {
         return fechamaximadescuento;
     }
 
-    public void setFechamaximadescuento(final OffsetDateTime fechamaximadescuento) {
+    public void setFechamaximadescuento(final String fechamaximadescuento) {
         this.fechamaximadescuento = fechamaximadescuento;
     }
 
@@ -308,19 +308,19 @@ public class OrdenDTO {
         this.idempresasucursal = idempresasucursal;
     }
 
-    public OffsetDateTime getFecharegistro() {
+    public String  getFecharegistro() {
         return fecharegistro;
     }
 
-    public void setFecharegistro(final OffsetDateTime fecharegistro) {
+    public void setFecharegistro(final String fecharegistro) {
         this.fecharegistro = fecharegistro;
     }
 
-    public OffsetDateTime getFechamodificacion() {
+    public String  getFechamodificacion() {
         return fechamodificacion;
     }
 
-    public void setFechamodificacion(final OffsetDateTime fechamodificacion) {
+    public void setFechamodificacion(final String fechamodificacion) {
         this.fechamodificacion = fechamodificacion;
     }
 

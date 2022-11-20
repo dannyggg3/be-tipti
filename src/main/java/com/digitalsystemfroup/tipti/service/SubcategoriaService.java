@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Subcategoria;
 import com.digitalsystemfroup.tipti.model.SubcategoriaDTO;
 import com.digitalsystemfroup.tipti.repos.CategoriaRepository;
 import com.digitalsystemfroup.tipti.repos.SubcategoriaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -63,8 +65,8 @@ public class SubcategoriaService {
         subcategoriaDTO.setDescripcion(subcategoria.getDescripcion());
         subcategoriaDTO.setEstado(subcategoria.getEstado());
         subcategoriaDTO.setIdempresasucursal(subcategoria.getIdempresasucursal());
-        subcategoriaDTO.setFecharegistro(subcategoria.getFecharegistro());
-        subcategoriaDTO.setFechamodificacion(subcategoria.getFechamodificacion());
+        subcategoriaDTO.setFecharegistro(subcategoria.getFecharegistro().toString());
+        subcategoriaDTO.setFechamodificacion(subcategoria.getFechamodificacion().toString());
         subcategoriaDTO.setIdusuariocrea(subcategoria.getIdusuariocrea());
         subcategoriaDTO.setIdusuariomodifica(subcategoria.getIdusuariomodifica());
         subcategoriaDTO.setIplog(subcategoria.getIplog());
@@ -79,8 +81,8 @@ public class SubcategoriaService {
         subcategoria.setDescripcion(subcategoriaDTO.getDescripcion());
         subcategoria.setEstado(subcategoriaDTO.getEstado());
         subcategoria.setIdempresasucursal(subcategoriaDTO.getIdempresasucursal());
-        subcategoria.setFecharegistro(subcategoriaDTO.getFecharegistro());
-        subcategoria.setFechamodificacion(subcategoriaDTO.getFechamodificacion());
+        subcategoria.setFecharegistro(OffsetDateTime.parse(subcategoriaDTO.getFecharegistro().toString()));
+        subcategoria.setFechamodificacion(OffsetDateTime.parse(subcategoriaDTO.getFechamodificacion().toString()));
         subcategoria.setIdusuariocrea(subcategoriaDTO.getIdusuariocrea());
         subcategoria.setIdusuariomodifica(subcategoriaDTO.getIdusuariomodifica());
         subcategoria.setIplog(subcategoriaDTO.getIplog());

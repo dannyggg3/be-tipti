@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Empresa;
 import com.digitalsystemfroup.tipti.model.CuentacorreoDTO;
 import com.digitalsystemfroup.tipti.repos.CuentacorreoRepository;
 import com.digitalsystemfroup.tipti.repos.EmpresaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -67,8 +69,8 @@ public class CuentacorreoService {
         cuentacorreoDTO.setAliascorreoemisor(cuentacorreo.getAliascorreoemisor());
         cuentacorreoDTO.setClavecorreoemisor(cuentacorreo.getClavecorreoemisor());
         cuentacorreoDTO.setEstado(cuentacorreo.getEstado());
-        cuentacorreoDTO.setFecharegistro(cuentacorreo.getFecharegistro());
-        cuentacorreoDTO.setFechamodificacion(cuentacorreo.getFechamodificacion());
+        cuentacorreoDTO.setFecharegistro(cuentacorreo.getFecharegistro().toString());
+        cuentacorreoDTO.setFechamodificacion(cuentacorreo.getFechamodificacion().toString());
         cuentacorreoDTO.setIdusuariocrea(cuentacorreo.getIdusuariocrea());
         cuentacorreoDTO.setIdusuariomodifica(cuentacorreo.getIdusuariomodifica());
         cuentacorreoDTO.setIplog(cuentacorreo.getIplog());
@@ -89,8 +91,8 @@ public class CuentacorreoService {
         cuentacorreo.setAliascorreoemisor(cuentacorreoDTO.getAliascorreoemisor());
         cuentacorreo.setClavecorreoemisor(cuentacorreoDTO.getClavecorreoemisor());
         cuentacorreo.setEstado(cuentacorreoDTO.getEstado());
-        cuentacorreo.setFecharegistro(cuentacorreoDTO.getFecharegistro());
-        cuentacorreo.setFechamodificacion(cuentacorreoDTO.getFechamodificacion());
+        cuentacorreo.setFecharegistro(OffsetDateTime.parse(cuentacorreoDTO.getFecharegistro().toString()));
+        cuentacorreo.setFechamodificacion(OffsetDateTime.parse(cuentacorreoDTO.getFechamodificacion().toString()));
         cuentacorreo.setIdusuariocrea(cuentacorreoDTO.getIdusuariocrea());
         cuentacorreo.setIdusuariomodifica(cuentacorreoDTO.getIdusuariomodifica());
         cuentacorreo.setIplog(cuentacorreoDTO.getIplog());

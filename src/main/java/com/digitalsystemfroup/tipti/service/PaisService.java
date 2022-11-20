@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Pais;
 import com.digitalsystemfroup.tipti.model.PaisDTO;
 import com.digitalsystemfroup.tipti.repos.PaisRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -57,8 +59,8 @@ public class PaisService {
         paisDTO.setCodigoint(pais.getCodigoint());
         paisDTO.setAlias(pais.getAlias());
         paisDTO.setIdempresasucursal(pais.getIdempresasucursal());
-        paisDTO.setFechamodificacion(pais.getFechamodificacion());
-        paisDTO.setFecharegistro(pais.getFecharegistro());
+        paisDTO.setFechamodificacion(pais.getFechamodificacion().toString());
+        paisDTO.setFecharegistro(pais.getFecharegistro().toString());
         paisDTO.setIdusuariolog(pais.getIdusuariolog());
         paisDTO.setIplog(pais.getIplog());
         paisDTO.setNacionalidad(pais.getNacionalidad());
@@ -73,8 +75,8 @@ public class PaisService {
         pais.setCodigoint(paisDTO.getCodigoint());
         pais.setAlias(paisDTO.getAlias());
         pais.setIdempresasucursal(paisDTO.getIdempresasucursal());
-        pais.setFechamodificacion(paisDTO.getFechamodificacion());
-        pais.setFecharegistro(paisDTO.getFecharegistro());
+        pais.setFechamodificacion(OffsetDateTime.parse(paisDTO.getFechamodificacion().toString()));
+        pais.setFecharegistro(OffsetDateTime.parse(paisDTO.getFecharegistro().toString()));
         pais.setIdusuariolog(paisDTO.getIdusuariolog());
         pais.setIplog(paisDTO.getIplog());
         pais.setNacionalidad(paisDTO.getNacionalidad());

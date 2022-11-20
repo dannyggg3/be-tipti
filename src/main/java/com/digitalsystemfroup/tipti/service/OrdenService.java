@@ -106,8 +106,8 @@ public class OrdenService {
     		datosOrden.getOrden().setIdempresasucursal(datosOrden.getIdempresasucursal());
     		datosOrden.getOrden().setIdusuariocrea(datosOrden.getIdUsuario());
     		datosOrden.getOrden().setIdusuariomodifica(datosOrden.getIdUsuario());
-    		datosOrden.getOrden().setFecharegistro(OffsetDateTime.now());
-    		datosOrden.getOrden().setFechamodificacion(OffsetDateTime.now());
+    		datosOrden.getOrden().setFecharegistro(OffsetDateTime.now().toString());
+    		datosOrden.getOrden().setFechamodificacion(OffsetDateTime.now().toString());
     		datosOrden.getOrden().setIplog(datosOrden.getIplog());
     		
     		 final Orden orden = new Orden();
@@ -126,8 +126,8 @@ public class OrdenService {
     			 productoItem.setIdempresasucursal(datosOrden.getIdempresasucursal());
     			 productoItem.setIdusuariocrea(datosOrden.getIdUsuario());
     			 productoItem.setIdusuariomodifica(datosOrden.getIdUsuario());
-    			 productoItem.setFecharegistro(OffsetDateTime.now());
-    			 productoItem.setFechamodificacion(OffsetDateTime.now());
+    			 productoItem.setFecharegistro(OffsetDateTime.now().toString());
+    			 productoItem.setFechamodificacion(OffsetDateTime.now().toString());
     			 productoItem.setIplog(datosOrden.getIplog());
     	    		
     			 
@@ -182,8 +182,8 @@ public class OrdenService {
   		 	 movimientoDTO.setTotal(new BigDecimal("0"));
   		 	 movimientoDTO.setEstado("ACT");
   			 movimientoDTO.setIdempresasucursal(datosOrden.getIdempresasucursal());
-  			 movimientoDTO.setFecharegistro(OffsetDateTime.now());
-  			 movimientoDTO.setFechamodificacion(OffsetDateTime.now());
+  			 movimientoDTO.setFecharegistro(OffsetDateTime.now().toString());
+  			 movimientoDTO.setFechamodificacion(OffsetDateTime.now().toString());
   			 movimientoDTO.setIdusuariocrea(datosOrden.getIdUsuario());
   			 movimientoDTO.setIdusuariomodifica(datosOrden.getIdUsuario());
   			 movimientoDTO.setIplog(datosOrden.getIplog());
@@ -234,7 +234,7 @@ public class OrdenService {
         ordenDTO.setSecuencia(orden.getSecuencia());
         ordenDTO.setCodigo(orden.getCodigo());
         ordenDTO.setNumerocomprobante(orden.getNumerocomprobante());
-        ordenDTO.setFechaemision(orden.getFechaemision());
+        ordenDTO.setFechaemision(orden.getFechaemision().toString());
         ordenDTO.setObservacion(orden.getObservacion());
         ordenDTO.setSubtotal(orden.getSubtotal());
         ordenDTO.setPorcentajedescuento(orden.getPorcentajedescuento());
@@ -244,13 +244,13 @@ public class OrdenService {
         ordenDTO.setSubtotaltarifacero(orden.getSubtotaltarifacero());
         ordenDTO.setSubtotaltarifaiva(orden.getSubtotaltarifaiva());
         ordenDTO.setTotal(orden.getTotal());
-        ordenDTO.setFechavencimiento(orden.getFechavencimiento());
-        ordenDTO.setFechamaximadescuento(orden.getFechamaximadescuento());
+        ordenDTO.setFechavencimiento(orden.getFechavencimiento().toString());
+        ordenDTO.setFechamaximadescuento(orden.getFechamaximadescuento().toString());
         ordenDTO.setEstadoorden(orden.getEstadoorden());
         ordenDTO.setEstado(orden.getEstado());
         ordenDTO.setIdempresasucursal(orden.getIdempresasucursal());
-        ordenDTO.setFecharegistro(orden.getFecharegistro());
-        ordenDTO.setFechamodificacion(orden.getFechamodificacion());
+        ordenDTO.setFecharegistro(orden.getFecharegistro().toString());
+        ordenDTO.setFechamodificacion(orden.getFechamodificacion().toString());
         ordenDTO.setIdusuariocrea(orden.getIdusuariocrea());
         ordenDTO.setIdusuariomodifica(orden.getIdusuariomodifica());
         ordenDTO.setIplog(orden.getIplog());
@@ -267,7 +267,7 @@ public class OrdenService {
         orden.setSecuencia(ordenDTO.getSecuencia());
         orden.setCodigo(ordenDTO.getCodigo());
         orden.setNumerocomprobante(ordenDTO.getNumerocomprobante());
-        orden.setFechaemision(ordenDTO.getFechaemision());
+        orden.setFechaemision(OffsetDateTime.parse(ordenDTO.getFechaemision().toString()));
         orden.setObservacion(ordenDTO.getObservacion());
         orden.setSubtotal(ordenDTO.getSubtotal());
         orden.setPorcentajedescuento(ordenDTO.getPorcentajedescuento());
@@ -277,13 +277,13 @@ public class OrdenService {
         orden.setSubtotaltarifacero(ordenDTO.getSubtotaltarifacero());
         orden.setSubtotaltarifaiva(ordenDTO.getSubtotaltarifaiva());
         orden.setTotal(ordenDTO.getTotal());
-        orden.setFechavencimiento(ordenDTO.getFechavencimiento());
-        orden.setFechamaximadescuento(ordenDTO.getFechamaximadescuento());
+        orden.setFechavencimiento(OffsetDateTime.parse(ordenDTO.getFechavencimiento().toString()));
+        orden.setFechamaximadescuento(OffsetDateTime.parse(ordenDTO.getFechamaximadescuento().toString()));
         orden.setEstadoorden(ordenDTO.getEstadoorden());
         orden.setEstado(ordenDTO.getEstado());
         orden.setIdempresasucursal(ordenDTO.getIdempresasucursal());
-        orden.setFecharegistro(ordenDTO.getFecharegistro());
-        orden.setFechamodificacion(ordenDTO.getFechamodificacion());
+        orden.setFecharegistro(OffsetDateTime.parse(ordenDTO.getFecharegistro().toString()));
+        orden.setFechamodificacion(OffsetDateTime.parse(ordenDTO.getFechamodificacion().toString()));
         orden.setIdusuariocrea(ordenDTO.getIdusuariocrea());
         orden.setIdusuariomodifica(ordenDTO.getIdusuariomodifica());
         orden.setIplog(ordenDTO.getIplog());
@@ -308,8 +308,8 @@ public class OrdenService {
         movimientobodegaitem.setTotal(movimientobodegaitemDTO.getTotal());
         movimientobodegaitem.setEstado(movimientobodegaitemDTO.getEstado());
         movimientobodegaitem.setIdempresasucursal(movimientobodegaitemDTO.getIdempresasucursal());
-        movimientobodegaitem.setFecharegistro(movimientobodegaitemDTO.getFecharegistro());
-        movimientobodegaitem.setFechamodificacion(movimientobodegaitemDTO.getFechamodificacion());
+        movimientobodegaitem.setFecharegistro(OffsetDateTime.parse(movimientobodegaitemDTO.getFecharegistro().toString()));
+        movimientobodegaitem.setFechamodificacion(OffsetDateTime.parse(movimientobodegaitemDTO.getFechamodificacion().toString()));
         movimientobodegaitem.setIdusuariocrea(movimientobodegaitemDTO.getIdusuariocrea());
         movimientobodegaitem.setIdusuariomodifica(movimientobodegaitemDTO.getIdusuariomodifica());
         movimientobodegaitem.setIplog(movimientobodegaitemDTO.getIplog());
@@ -336,8 +336,8 @@ public class OrdenService {
         detalleorden.setTotal(detalleordenDTO.getTotal());
         detalleorden.setEstado(detalleordenDTO.getEstado());
         detalleorden.setIdempresasucursal(detalleordenDTO.getIdempresasucursal());
-        detalleorden.setFecharegistro(detalleordenDTO.getFecharegistro());
-        detalleorden.setFechamodificacion(detalleordenDTO.getFechamodificacion());
+        detalleorden.setFecharegistro(OffsetDateTime.parse(detalleordenDTO.getFecharegistro().toString()));
+        detalleorden.setFechamodificacion(OffsetDateTime.parse(detalleordenDTO.getFechamodificacion().toString()));
         detalleorden.setIdusuariocrea(detalleordenDTO.getIdusuariocrea());
         detalleorden.setIdusuariomodifica(detalleordenDTO.getIdusuariomodifica());
         detalleorden.setIplog(detalleordenDTO.getIplog());

@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Item;
 import com.digitalsystemfroup.tipti.model.FotografiaitemDTO;
 import com.digitalsystemfroup.tipti.repos.FotografiaitemRepository;
 import com.digitalsystemfroup.tipti.repos.ItemRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -62,8 +64,8 @@ public class FotografiaitemService {
         fotografiaitemDTO.setAnexado(fotografiaitem.getAnexado());
         fotografiaitemDTO.setEstado(fotografiaitem.getEstado());
         fotografiaitemDTO.setIdempresasucursal(fotografiaitem.getIdempresasucursal());
-        fotografiaitemDTO.setFecharegistro(fotografiaitem.getFecharegistro());
-        fotografiaitemDTO.setFechamodificacion(fotografiaitem.getFechamodificacion());
+        fotografiaitemDTO.setFecharegistro(fotografiaitem.getFecharegistro().toString());
+        fotografiaitemDTO.setFechamodificacion(fotografiaitem.getFechamodificacion().toString());
         fotografiaitemDTO.setIdusuariocrea(fotografiaitem.getIdusuariocrea());
         fotografiaitemDTO.setIdusuariomodifica(fotografiaitem.getIdusuariomodifica());
         fotografiaitemDTO.setIplog(fotografiaitem.getIplog());
@@ -77,8 +79,8 @@ public class FotografiaitemService {
         fotografiaitem.setAnexado(fotografiaitemDTO.getAnexado());
         fotografiaitem.setEstado(fotografiaitemDTO.getEstado());
         fotografiaitem.setIdempresasucursal(fotografiaitemDTO.getIdempresasucursal());
-        fotografiaitem.setFecharegistro(fotografiaitemDTO.getFecharegistro());
-        fotografiaitem.setFechamodificacion(fotografiaitemDTO.getFechamodificacion());
+        fotografiaitem.setFecharegistro(OffsetDateTime.parse(fotografiaitemDTO.getFecharegistro().toString()));
+        fotografiaitem.setFechamodificacion(OffsetDateTime.parse(fotografiaitemDTO.getFechamodificacion().toString()));
         fotografiaitem.setIdusuariocrea(fotografiaitemDTO.getIdusuariocrea());
         fotografiaitem.setIdusuariomodifica(fotografiaitemDTO.getIdusuariomodifica());
         fotografiaitem.setIplog(fotografiaitemDTO.getIplog());

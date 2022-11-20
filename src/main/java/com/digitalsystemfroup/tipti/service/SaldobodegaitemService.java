@@ -7,6 +7,8 @@ import com.digitalsystemfroup.tipti.model.SaldobodegaitemDTO;
 import com.digitalsystemfroup.tipti.repos.BodegaRepository;
 import com.digitalsystemfroup.tipti.repos.ItemRepository;
 import com.digitalsystemfroup.tipti.repos.SaldobodegaitemRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -67,8 +69,8 @@ public class SaldobodegaitemService {
         saldobodegaitemDTO.setMailalerta(saldobodegaitem.getMailalerta());
         saldobodegaitemDTO.setEstado(saldobodegaitem.getEstado());
         saldobodegaitemDTO.setIdempresasucursal(saldobodegaitem.getIdempresasucursal());
-        saldobodegaitemDTO.setFecharegistro(saldobodegaitem.getFecharegistro());
-        saldobodegaitemDTO.setFechamodificacion(saldobodegaitem.getFechamodificacion());
+        saldobodegaitemDTO.setFecharegistro(saldobodegaitem.getFecharegistro().toString());
+        saldobodegaitemDTO.setFechamodificacion(saldobodegaitem.getFechamodificacion().toString());
         saldobodegaitemDTO.setIdusuariocrea(saldobodegaitem.getIdusuariocrea());
         saldobodegaitemDTO.setIdusuariomodifica(saldobodegaitem.getIdusuariomodifica());
         saldobodegaitemDTO.setIplog(saldobodegaitem.getIplog());
@@ -84,8 +86,8 @@ public class SaldobodegaitemService {
         saldobodegaitem.setMailalerta(saldobodegaitemDTO.getMailalerta());
         saldobodegaitem.setEstado(saldobodegaitemDTO.getEstado());
         saldobodegaitem.setIdempresasucursal(saldobodegaitemDTO.getIdempresasucursal());
-        saldobodegaitem.setFecharegistro(saldobodegaitemDTO.getFecharegistro());
-        saldobodegaitem.setFechamodificacion(saldobodegaitemDTO.getFechamodificacion());
+        saldobodegaitem.setFecharegistro(OffsetDateTime.parse(saldobodegaitemDTO.getFecharegistro().toString()));
+        saldobodegaitem.setFechamodificacion(OffsetDateTime.parse(saldobodegaitemDTO.getFechamodificacion().toString()));
         saldobodegaitem.setIdusuariocrea(saldobodegaitemDTO.getIdusuariocrea());
         saldobodegaitem.setIdusuariomodifica(saldobodegaitemDTO.getIdusuariomodifica());
         saldobodegaitem.setIplog(saldobodegaitemDTO.getIplog());

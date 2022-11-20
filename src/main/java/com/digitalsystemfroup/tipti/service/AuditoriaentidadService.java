@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Auditoriaentidad;
 import com.digitalsystemfroup.tipti.model.AuditoriaentidadDTO;
 import com.digitalsystemfroup.tipti.repos.AuditoriaentidadRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -60,7 +62,7 @@ public class AuditoriaentidadService {
         auditoriaentidadDTO.setEsquema(auditoriaentidad.getEsquema());
         auditoriaentidadDTO.setRazon(auditoriaentidad.getRazon());
         auditoriaentidadDTO.setIdempresasucursal(auditoriaentidad.getIdempresasucursal());
-        auditoriaentidadDTO.setFecharegistro(auditoriaentidad.getFecharegistro());
+        auditoriaentidadDTO.setFecharegistro(auditoriaentidad.getFecharegistro().toString());
         auditoriaentidadDTO.setIdusuariolog(auditoriaentidad.getIdusuariolog());
         auditoriaentidadDTO.setIplog(auditoriaentidad.getIplog());
         return auditoriaentidadDTO;
@@ -74,7 +76,7 @@ public class AuditoriaentidadService {
         auditoriaentidad.setEsquema(auditoriaentidadDTO.getEsquema());
         auditoriaentidad.setRazon(auditoriaentidadDTO.getRazon());
         auditoriaentidad.setIdempresasucursal(auditoriaentidadDTO.getIdempresasucursal());
-        auditoriaentidad.setFecharegistro(auditoriaentidadDTO.getFecharegistro());
+        auditoriaentidad.setFecharegistro(OffsetDateTime.parse(auditoriaentidadDTO.getFecharegistro().toString()));
         auditoriaentidad.setIdusuariolog(auditoriaentidadDTO.getIdusuariolog());
         auditoriaentidad.setIplog(auditoriaentidadDTO.getIplog());
         return auditoriaentidad;

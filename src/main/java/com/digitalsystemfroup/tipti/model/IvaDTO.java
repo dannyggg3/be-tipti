@@ -25,9 +25,9 @@ public class IvaDTO {
     @NotNull
     private String descripcion;
 
-    private OffsetDateTime fechainicio;
+    private String fechainicio;
 
-    private OffsetDateTime fechafin;
+    private String fechafin;
 
     @NotNull
     @Size(max = 3)
@@ -37,10 +37,10 @@ public class IvaDTO {
     private Long idempresasucursal;
 
     @NotNull
-    private OffsetDateTime fecharegistro;
+    private String fecharegistro;
 
     @NotNull
-    private OffsetDateTime fechamodificacion;
+    private String fechamodificacion;
 
     @NotNull
     private Long idusuariocrea;
@@ -84,19 +84,19 @@ public class IvaDTO {
         this.descripcion = descripcion;
     }
 
-    public OffsetDateTime getFechainicio() {
+    public String  getFechainicio() {
         return fechainicio;
     }
 
-    public void setFechainicio(final OffsetDateTime fechainicio) {
+    public void setFechainicio(final String fechainicio) {
         this.fechainicio = fechainicio;
     }
 
-    public OffsetDateTime getFechafin() {
+    public String  getFechafin() {
         return fechafin;
     }
 
-    public void setFechafin(final OffsetDateTime fechafin) {
+    public void setFechafin(final String fechafin) {
         this.fechafin = fechafin;
     }
 
@@ -116,19 +116,19 @@ public class IvaDTO {
         this.idempresasucursal = idempresasucursal;
     }
 
-    public OffsetDateTime getFecharegistro() {
+    public String  getFecharegistro() {
         return fecharegistro;
     }
 
-    public void setFecharegistro(final OffsetDateTime fecharegistro) {
+    public void setFecharegistro(final String fecharegistro) {
         this.fecharegistro = fecharegistro;
     }
 
-    public OffsetDateTime getFechamodificacion() {
+    public String  getFechamodificacion() {
         return fechamodificacion;
     }
 
-    public void setFechamodificacion(final OffsetDateTime fechamodificacion) {
+    public void setFechamodificacion(final String fechamodificacion) {
         this.fechamodificacion = fechamodificacion;
     }
 

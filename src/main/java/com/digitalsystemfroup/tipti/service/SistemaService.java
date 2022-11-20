@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Sistema;
 import com.digitalsystemfroup.tipti.model.SistemaDTO;
 import com.digitalsystemfroup.tipti.repos.SistemaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -57,8 +59,8 @@ public class SistemaService {
         sistemaDTO.setAlias(sistema.getAlias());
         sistemaDTO.setEstado(sistema.getEstado());
         sistemaDTO.setIdempresasucursal(sistema.getIdempresasucursal());
-        sistemaDTO.setFechamodificacion(sistema.getFechamodificacion());
-        sistemaDTO.setFecharegistro(sistema.getFecharegistro());
+        sistemaDTO.setFechamodificacion(sistema.getFechamodificacion().toString());
+        sistemaDTO.setFecharegistro(sistema.getFecharegistro().toString());
         sistemaDTO.setIdusuariolog(sistema.getIdusuariolog());
         sistemaDTO.setIplog(sistema.getIplog());
         return sistemaDTO;
@@ -70,8 +72,8 @@ public class SistemaService {
         sistema.setAlias(sistemaDTO.getAlias());
         sistema.setEstado(sistemaDTO.getEstado());
         sistema.setIdempresasucursal(sistemaDTO.getIdempresasucursal());
-        sistema.setFechamodificacion(sistemaDTO.getFechamodificacion());
-        sistema.setFecharegistro(sistemaDTO.getFecharegistro());
+        sistema.setFechamodificacion(OffsetDateTime.parse(sistemaDTO.getFechamodificacion().toString()));
+        sistema.setFecharegistro(OffsetDateTime.parse(sistemaDTO.getFecharegistro().toString()));
         sistema.setIdusuariolog(sistemaDTO.getIdusuariolog());
         sistema.setIplog(sistemaDTO.getIplog());
         return sistema;

@@ -26,7 +26,7 @@ public class LoginDTO {
 
     private Boolean activado;
 
-    private OffsetDateTime fechaactivacion;
+    private String fechaactivacion;
 
     @Size(max = 25)
     private String codigo;
@@ -42,10 +42,10 @@ public class LoginDTO {
     private Long idempresasucursal;
 
     @NotNull
-    private OffsetDateTime fecharegistro;
+    private String fecharegistro;
 
     @NotNull
-    private OffsetDateTime fechamodificacion;
+    private String fechamodificacion;
 
     @NotNull
     private Long idusuariocrea;
@@ -75,9 +75,9 @@ public class LoginDTO {
 
 	public LoginDTO(Long idusuario, @NotNull @Size(max = 100) String usuario,
 			@NotNull @Size(max = 100) String descripcion, Integer tiempovigenciaclave, Boolean caducaclave,
-			Boolean activado, OffsetDateTime fechaactivacion, @Size(max = 25) String codigo,
+			Boolean activado, String fechaactivacion, @Size(max = 25) String codigo,
 			@Size(max = 100) String email, @NotNull @Size(max = 3) String estado, @NotNull Long idempresasucursal,
-			@NotNull OffsetDateTime fecharegistro, @NotNull OffsetDateTime fechamodificacion,
+			@NotNull String fecharegistro, @NotNull String fechamodificacion,
 			@NotNull Long idusuariocrea, Long idusuariomodifica, @NotNull @Size(max = 20) String iplog,
 			@NotNull Long idempresa, @NotNull Long idpersona, String authToken) {
 
@@ -161,11 +161,11 @@ public class LoginDTO {
         this.activado = activado;
     }
 
-    public OffsetDateTime getFechaactivacion() {
+    public String  getFechaactivacion() {
         return fechaactivacion;
     }
 
-    public void setFechaactivacion(final OffsetDateTime fechaactivacion) {
+    public void setFechaactivacion(final String fechaactivacion) {
         this.fechaactivacion = fechaactivacion;
     }
 
@@ -201,19 +201,19 @@ public class LoginDTO {
         this.idempresasucursal = idempresasucursal;
     }
 
-    public OffsetDateTime getFecharegistro() {
+    public String  getFecharegistro() {
         return fecharegistro;
     }
 
-    public void setFecharegistro(final OffsetDateTime fecharegistro) {
+    public void setFecharegistro(final String fecharegistro) {
         this.fecharegistro = fecharegistro;
     }
 
-    public OffsetDateTime getFechamodificacion() {
+    public String  getFechamodificacion() {
         return fechamodificacion;
     }
 
-    public void setFechamodificacion(final OffsetDateTime fechamodificacion) {
+    public void setFechamodificacion(final String fechamodificacion) {
         this.fechamodificacion = fechamodificacion;
     }
 

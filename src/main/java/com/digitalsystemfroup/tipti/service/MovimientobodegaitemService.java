@@ -9,6 +9,8 @@ import com.digitalsystemfroup.tipti.repos.DetalleordenRepository;
 import com.digitalsystemfroup.tipti.repos.MovimientobodegaitemRepository;
 import com.digitalsystemfroup.tipti.repos.SaldobodegaitemRepository;
 import com.digitalsystemfroup.tipti.repos.TipomovimientoRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -80,8 +82,8 @@ public class MovimientobodegaitemService {
         movimientobodegaitemDTO.setTotal(movimientobodegaitem.getTotal());
         movimientobodegaitemDTO.setEstado(movimientobodegaitem.getEstado());
         movimientobodegaitemDTO.setIdempresasucursal(movimientobodegaitem.getIdempresasucursal());
-        movimientobodegaitemDTO.setFecharegistro(movimientobodegaitem.getFecharegistro());
-        movimientobodegaitemDTO.setFechamodificacion(movimientobodegaitem.getFechamodificacion());
+        movimientobodegaitemDTO.setFecharegistro(movimientobodegaitem.getFecharegistro().toString());
+        movimientobodegaitemDTO.setFechamodificacion(movimientobodegaitem.getFechamodificacion().toString());
         movimientobodegaitemDTO.setIdusuariocrea(movimientobodegaitem.getIdusuariocrea());
         movimientobodegaitemDTO.setIdusuariomodifica(movimientobodegaitem.getIdusuariomodifica());
         movimientobodegaitemDTO.setIplog(movimientobodegaitem.getIplog());
@@ -103,8 +105,8 @@ public class MovimientobodegaitemService {
         movimientobodegaitem.setTotal(movimientobodegaitemDTO.getTotal());
         movimientobodegaitem.setEstado(movimientobodegaitemDTO.getEstado());
         movimientobodegaitem.setIdempresasucursal(movimientobodegaitemDTO.getIdempresasucursal());
-        movimientobodegaitem.setFecharegistro(movimientobodegaitemDTO.getFecharegistro());
-        movimientobodegaitem.setFechamodificacion(movimientobodegaitemDTO.getFechamodificacion());
+        movimientobodegaitem.setFecharegistro(OffsetDateTime.parse(movimientobodegaitemDTO.getFecharegistro().toString()));
+        movimientobodegaitem.setFechamodificacion(OffsetDateTime.parse(movimientobodegaitemDTO.getFechamodificacion().toString()));
         movimientobodegaitem.setIdusuariocrea(movimientobodegaitemDTO.getIdusuariocrea());
         movimientobodegaitem.setIdusuariomodifica(movimientobodegaitemDTO.getIdusuariomodifica());
         movimientobodegaitem.setIplog(movimientobodegaitemDTO.getIplog());

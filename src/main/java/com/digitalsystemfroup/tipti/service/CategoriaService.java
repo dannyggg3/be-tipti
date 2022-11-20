@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Categoria;
 import com.digitalsystemfroup.tipti.model.CategoriaDTO;
 import com.digitalsystemfroup.tipti.repos.CategoriaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -58,8 +60,8 @@ public class CategoriaService {
         categoriaDTO.setComision(categoria.getComision());
         categoriaDTO.setEstado(categoria.getEstado());
         categoriaDTO.setIdempresasucursal(categoria.getIdempresasucursal());
-        categoriaDTO.setFecharegistro(categoria.getFecharegistro());
-        categoriaDTO.setFechamodificacion(categoria.getFechamodificacion());
+        categoriaDTO.setFecharegistro(categoria.getFecharegistro().toString());
+        categoriaDTO.setFechamodificacion(categoria.getFechamodificacion().toString());
         categoriaDTO.setIdusuariocrea(categoria.getIdusuariocrea());
         categoriaDTO.setIdusuariomodifica(categoria.getIdusuariomodifica());
         categoriaDTO.setIplog(categoria.getIplog());
@@ -73,8 +75,8 @@ public class CategoriaService {
         categoria.setComision(categoriaDTO.getComision());
         categoria.setEstado(categoriaDTO.getEstado());
         categoria.setIdempresasucursal(categoriaDTO.getIdempresasucursal());
-        categoria.setFecharegistro(categoriaDTO.getFecharegistro());
-        categoria.setFechamodificacion(categoriaDTO.getFechamodificacion());
+        categoria.setFecharegistro(OffsetDateTime.parse(categoriaDTO.getFecharegistro().toString()));
+        categoria.setFechamodificacion(OffsetDateTime.parse(categoriaDTO.getFechamodificacion().toString()));
         categoria.setIdusuariocrea(categoriaDTO.getIdusuariocrea());
         categoria.setIdusuariomodifica(categoriaDTO.getIdusuariomodifica());
         categoria.setIplog(categoriaDTO.getIplog());

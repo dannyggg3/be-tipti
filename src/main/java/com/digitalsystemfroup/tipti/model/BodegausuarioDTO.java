@@ -20,10 +20,10 @@ public class BodegausuarioDTO {
     private Long idempresasucursal;
 
     @NotNull
-    private OffsetDateTime fecharegistro;
+    private String fecharegistro;
 
     @NotNull
-    private OffsetDateTime fechamodificacion;
+    private String fechamodificacion;
 
     @NotNull
     private Long idusuariocrea;
@@ -73,19 +73,19 @@ public class BodegausuarioDTO {
         this.idempresasucursal = idempresasucursal;
     }
 
-    public OffsetDateTime getFecharegistro() {
+    public String  getFecharegistro() {
         return fecharegistro;
     }
 
-    public void setFecharegistro(final OffsetDateTime fecharegistro) {
+    public void setFecharegistro(final String fecharegistro) {
         this.fecharegistro = fecharegistro;
     }
 
-    public OffsetDateTime getFechamodificacion() {
+    public String  getFechamodificacion() {
         return fechamodificacion;
     }
 
-    public void setFechamodificacion(final OffsetDateTime fechamodificacion) {
+    public void setFechamodificacion(final String fechamodificacion) {
         this.fechamodificacion = fechamodificacion;
     }
 

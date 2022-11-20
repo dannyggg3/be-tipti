@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Auditoriaentidad;
 import com.digitalsystemfroup.tipti.model.AuditoriacampoentidadDTO;
 import com.digitalsystemfroup.tipti.repos.AuditoriacampoentidadRepository;
 import com.digitalsystemfroup.tipti.repos.AuditoriaentidadRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -64,7 +66,7 @@ public class AuditoriacampoentidadService {
         auditoriacampoentidadDTO.setTipodatocampo(auditoriacampoentidad.getTipodatocampo());
         auditoriacampoentidadDTO.setValorcampo(auditoriacampoentidad.getValorcampo());
         auditoriacampoentidadDTO.setIdempresasucursal(auditoriacampoentidad.getIdempresasucursal());
-        auditoriacampoentidadDTO.setFecharegistro(auditoriacampoentidad.getFecharegistro());
+        auditoriacampoentidadDTO.setFecharegistro(auditoriacampoentidad.getFecharegistro().toString());
         auditoriacampoentidadDTO.setIdusuariolog(auditoriacampoentidad.getIdusuariolog());
         auditoriacampoentidadDTO.setIplog(auditoriacampoentidad.getIplog());
         auditoriacampoentidadDTO.setIdauditoriaentidad(auditoriacampoentidad.getIdauditoriaentidad() == null ? null : auditoriacampoentidad.getIdauditoriaentidad().getIdauditoriaentidad());
@@ -78,7 +80,7 @@ public class AuditoriacampoentidadService {
         auditoriacampoentidad.setTipodatocampo(auditoriacampoentidadDTO.getTipodatocampo());
         auditoriacampoentidad.setValorcampo(auditoriacampoentidadDTO.getValorcampo());
         auditoriacampoentidad.setIdempresasucursal(auditoriacampoentidadDTO.getIdempresasucursal());
-        auditoriacampoentidad.setFecharegistro(auditoriacampoentidadDTO.getFecharegistro());
+        auditoriacampoentidad.setFecharegistro(OffsetDateTime.parse(auditoriacampoentidadDTO.getFecharegistro()));
         auditoriacampoentidad.setIdusuariolog(auditoriacampoentidadDTO.getIdusuariolog());
         auditoriacampoentidad.setIplog(auditoriacampoentidadDTO.getIplog());
         final Auditoriaentidad idauditoriaentidad = auditoriacampoentidadDTO.getIdauditoriaentidad() == null ? null : auditoriaentidadRepository.findById(auditoriacampoentidadDTO.getIdauditoriaentidad())

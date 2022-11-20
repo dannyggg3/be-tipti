@@ -7,6 +7,8 @@ import com.digitalsystemfroup.tipti.model.CaracteristicaitemDTO;
 import com.digitalsystemfroup.tipti.repos.CaracteristicaitemRepository;
 import com.digitalsystemfroup.tipti.repos.ItemRepository;
 import com.digitalsystemfroup.tipti.repos.TipocatalogoRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -69,8 +71,8 @@ public class CaracteristicaitemService {
         caracteristicaitemDTO.setValor(caracteristicaitem.getValor());
         caracteristicaitemDTO.setEstado(caracteristicaitem.getEstado());
         caracteristicaitemDTO.setIdempresasucursal(caracteristicaitem.getIdempresasucursal());
-        caracteristicaitemDTO.setFecharegistro(caracteristicaitem.getFecharegistro());
-        caracteristicaitemDTO.setFechamodificacion(caracteristicaitem.getFechamodificacion());
+        caracteristicaitemDTO.setFecharegistro(caracteristicaitem.getFecharegistro().toString());
+        caracteristicaitemDTO.setFechamodificacion(caracteristicaitem.getFechamodificacion().toString());
         caracteristicaitemDTO.setIdusuariocrea(caracteristicaitem.getIdusuariocrea());
         caracteristicaitemDTO.setIdusuariomodifica(caracteristicaitem.getIdusuariomodifica());
         caracteristicaitemDTO.setIplog(caracteristicaitem.getIplog());
@@ -85,8 +87,8 @@ public class CaracteristicaitemService {
         caracteristicaitem.setValor(caracteristicaitemDTO.getValor());
         caracteristicaitem.setEstado(caracteristicaitemDTO.getEstado());
         caracteristicaitem.setIdempresasucursal(caracteristicaitemDTO.getIdempresasucursal());
-        caracteristicaitem.setFecharegistro(caracteristicaitemDTO.getFecharegistro());
-        caracteristicaitem.setFechamodificacion(caracteristicaitemDTO.getFechamodificacion());
+        caracteristicaitem.setFecharegistro(OffsetDateTime.parse(caracteristicaitemDTO.getFecharegistro().toString()));
+        caracteristicaitem.setFechamodificacion(OffsetDateTime.parse(caracteristicaitemDTO.getFechamodificacion().toString()));
         caracteristicaitem.setIdusuariocrea(caracteristicaitemDTO.getIdusuariocrea());
         caracteristicaitem.setIdusuariomodifica(caracteristicaitemDTO.getIdusuariomodifica());
         caracteristicaitem.setIplog(caracteristicaitemDTO.getIplog());

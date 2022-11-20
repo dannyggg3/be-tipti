@@ -22,7 +22,7 @@ public class AuditoriacampoentidadDTO {
     private Long idempresasucursal;
 
     @NotNull
-    private OffsetDateTime fecharegistro;
+    private String fecharegistro;
 
     @NotNull
     private Long idusuariolog;
@@ -73,11 +73,11 @@ public class AuditoriacampoentidadDTO {
         this.idempresasucursal = idempresasucursal;
     }
 
-    public OffsetDateTime getFecharegistro() {
+    public String  getFecharegistro() {
         return fecharegistro;
     }
 
-    public void setFecharegistro(final OffsetDateTime fecharegistro) {
+    public void setFecharegistro(final String fecharegistro) {
         this.fecharegistro = fecharegistro;
     }
 

@@ -82,11 +82,11 @@ public class ProveedorService {
     			return vl_return;
     		}
     		
-    		proveedorDTO.getProveedor().setFecharegistro(OffsetDateTime.now());
-    		proveedorDTO.getProveedor().setFechamodificacion(OffsetDateTime.now());
+    		proveedorDTO.getProveedor().setFecharegistro(OffsetDateTime.now().toString());
+    		proveedorDTO.getProveedor().setFechamodificacion(OffsetDateTime.now().toString());
     		
-    		proveedorDTO.getPersona().setFecharegistro(OffsetDateTime.now());
-    		proveedorDTO.getPersona().setFechamodificacion(OffsetDateTime.now());
+    		proveedorDTO.getPersona().setFecharegistro(OffsetDateTime.now().toString());
+    		proveedorDTO.getPersona().setFechamodificacion(OffsetDateTime.now().toString());
     		
     		 final Persona persona = new Persona();
     		 mapToEntityPersona(proveedorDTO.getPersona(), persona);
@@ -129,8 +129,8 @@ public class ProveedorService {
         proveedorDTO.setNota(proveedor.getNota());
         proveedorDTO.setEstado(proveedor.getEstado());
         proveedorDTO.setIdempresasucursal(proveedor.getIdempresasucursal());
-        proveedorDTO.setFecharegistro(proveedor.getFecharegistro());
-        proveedorDTO.setFechamodificacion(proveedor.getFechamodificacion());
+        proveedorDTO.setFecharegistro(proveedor.getFecharegistro().toString());
+        proveedorDTO.setFechamodificacion(proveedor.getFechamodificacion().toString());
         proveedorDTO.setIdusuariocrea(proveedor.getIdusuariocrea());
         proveedorDTO.setIdusuariomodifica(proveedor.getIdusuariomodifica());
         proveedorDTO.setIplog(proveedor.getIplog());
@@ -145,8 +145,8 @@ public class ProveedorService {
         proveedor.setNota(proveedorDTO.getNota());
         proveedor.setEstado(proveedorDTO.getEstado());
         proveedor.setIdempresasucursal(proveedorDTO.getIdempresasucursal());
-        proveedor.setFecharegistro(proveedorDTO.getFecharegistro());
-        proveedor.setFechamodificacion(proveedorDTO.getFechamodificacion());
+        proveedor.setFecharegistro(OffsetDateTime.parse(proveedorDTO.getFecharegistro().toString()));
+        proveedor.setFechamodificacion(OffsetDateTime.parse(proveedorDTO.getFechamodificacion().toString()));
         proveedor.setIdusuariocrea(proveedorDTO.getIdusuariocrea());
         proveedor.setIdusuariomodifica(proveedorDTO.getIdusuariomodifica());
         proveedor.setIplog(proveedorDTO.getIplog());
@@ -172,8 +172,8 @@ public class ProveedorService {
         persona.setSexo(personaDTO.getSexo());
         persona.setGenero(personaDTO.getGenero());
         persona.setIdempresasucursal(personaDTO.getIdempresasucursal());
-        persona.setFechamodificacion(personaDTO.getFechamodificacion());
-        persona.setFecharegistro(personaDTO.getFecharegistro());
+        persona.setFechamodificacion(OffsetDateTime.parse(personaDTO.getFechamodificacion().toString()));
+        persona.setFecharegistro(OffsetDateTime.parse(personaDTO.getFecharegistro().toString()));
         persona.setIdusuariocrea(personaDTO.getIdusuariocrea());
         persona.setIplog(personaDTO.getIplog());
         persona.setIdusuariomodifica(personaDTO.getIdusuariomodifica());

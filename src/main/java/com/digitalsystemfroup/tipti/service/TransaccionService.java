@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Transaccion;
 import com.digitalsystemfroup.tipti.model.TransaccionDTO;
 import com.digitalsystemfroup.tipti.repos.ModuloRepository;
 import com.digitalsystemfroup.tipti.repos.TransaccionRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -66,8 +68,8 @@ public class TransaccionService {
         transaccionDTO.setIcono(transaccion.getIcono());
         transaccionDTO.setEstado(transaccion.getEstado());
         transaccionDTO.setIdempresasucursal(transaccion.getIdempresasucursal());
-        transaccionDTO.setFechamodificacion(transaccion.getFechamodificacion());
-        transaccionDTO.setFecharegistro(transaccion.getFecharegistro());
+        transaccionDTO.setFechamodificacion(transaccion.getFechamodificacion().toString());
+        transaccionDTO.setFecharegistro(transaccion.getFecharegistro().toString());
         transaccionDTO.setIdusuariocrea(transaccion.getIdusuariocrea());
         transaccionDTO.setIplog(transaccion.getIplog());
         transaccionDTO.setIdusuariomodifica(transaccion.getIdusuariomodifica());
@@ -86,8 +88,8 @@ public class TransaccionService {
         transaccion.setIcono(transaccionDTO.getIcono());
         transaccion.setEstado(transaccionDTO.getEstado());
         transaccion.setIdempresasucursal(transaccionDTO.getIdempresasucursal());
-        transaccion.setFechamodificacion(transaccionDTO.getFechamodificacion());
-        transaccion.setFecharegistro(transaccionDTO.getFecharegistro());
+        transaccion.setFechamodificacion(OffsetDateTime.parse(transaccionDTO.getFechamodificacion().toString()));
+        transaccion.setFecharegistro(OffsetDateTime.parse(transaccionDTO.getFecharegistro().toString()));
         transaccion.setIdusuariocrea(transaccionDTO.getIdusuariocrea());
         transaccion.setIplog(transaccionDTO.getIplog());
         transaccion.setIdusuariomodifica(transaccionDTO.getIdusuariomodifica());

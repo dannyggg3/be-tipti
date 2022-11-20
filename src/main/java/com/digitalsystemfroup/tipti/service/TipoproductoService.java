@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Tipoproducto;
 import com.digitalsystemfroup.tipti.model.TipoproductoDTO;
 import com.digitalsystemfroup.tipti.repos.TipoproductoRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -58,8 +60,8 @@ public class TipoproductoService {
         tipoproductoDTO.setDescripcion(tipoproducto.getDescripcion());
         tipoproductoDTO.setEstado(tipoproducto.getEstado());
         tipoproductoDTO.setIdempresasucursal(tipoproducto.getIdempresasucursal());
-        tipoproductoDTO.setFechamodificacion(tipoproducto.getFechamodificacion());
-        tipoproductoDTO.setFecharegistro(tipoproducto.getFecharegistro());
+        tipoproductoDTO.setFechamodificacion(tipoproducto.getFechamodificacion().toString());
+        tipoproductoDTO.setFecharegistro(tipoproducto.getFecharegistro().toString());
         tipoproductoDTO.setIdusuariocrea(tipoproducto.getIdusuariocrea());
         tipoproductoDTO.setIdusuariomodifica(tipoproducto.getIdusuariomodifica());
         tipoproductoDTO.setIplog(tipoproducto.getIplog());
@@ -73,8 +75,8 @@ public class TipoproductoService {
         tipoproducto.setDescripcion(tipoproductoDTO.getDescripcion());
         tipoproducto.setEstado(tipoproductoDTO.getEstado());
         tipoproducto.setIdempresasucursal(tipoproductoDTO.getIdempresasucursal());
-        tipoproducto.setFechamodificacion(tipoproductoDTO.getFechamodificacion());
-        tipoproducto.setFecharegistro(tipoproductoDTO.getFecharegistro());
+        tipoproducto.setFechamodificacion(OffsetDateTime.parse(tipoproductoDTO.getFechamodificacion().toString()));
+        tipoproducto.setFecharegistro(OffsetDateTime.parse(tipoproductoDTO.getFecharegistro().toString()));
         tipoproducto.setIdusuariocrea(tipoproductoDTO.getIdusuariocrea());
         tipoproducto.setIdusuariomodifica(tipoproductoDTO.getIdusuariomodifica());
         tipoproducto.setIplog(tipoproductoDTO.getIplog());

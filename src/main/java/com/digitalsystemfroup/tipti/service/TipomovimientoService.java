@@ -3,6 +3,8 @@ package com.digitalsystemfroup.tipti.service;
 import com.digitalsystemfroup.tipti.domain.Tipomovimiento;
 import com.digitalsystemfroup.tipti.model.TipomovimientoDTO;
 import com.digitalsystemfroup.tipti.repos.TipomovimientoRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -58,8 +60,8 @@ public class TipomovimientoService {
         tipomovimientoDTO.setCodigo(tipomovimiento.getCodigo());
         tipomovimientoDTO.setEstado(tipomovimiento.getEstado());
         tipomovimientoDTO.setIdempresasucursal(tipomovimiento.getIdempresasucursal());
-        tipomovimientoDTO.setFecharegistro(tipomovimiento.getFecharegistro());
-        tipomovimientoDTO.setFechamodificacion(tipomovimiento.getFechamodificacion());
+        tipomovimientoDTO.setFecharegistro(tipomovimiento.getFecharegistro().toString());
+        tipomovimientoDTO.setFechamodificacion(tipomovimiento.getFechamodificacion().toString());
         tipomovimientoDTO.setIdusuariocrea(tipomovimiento.getIdusuariocrea());
         tipomovimientoDTO.setIdusuariomodifica(tipomovimiento.getIdusuariomodifica());
         tipomovimientoDTO.setIplog(tipomovimiento.getIplog());
@@ -73,8 +75,8 @@ public class TipomovimientoService {
         tipomovimiento.setCodigo(tipomovimientoDTO.getCodigo());
         tipomovimiento.setEstado(tipomovimientoDTO.getEstado());
         tipomovimiento.setIdempresasucursal(tipomovimientoDTO.getIdempresasucursal());
-        tipomovimiento.setFecharegistro(tipomovimientoDTO.getFecharegistro());
-        tipomovimiento.setFechamodificacion(tipomovimientoDTO.getFechamodificacion());
+        tipomovimiento.setFecharegistro(OffsetDateTime.parse(tipomovimientoDTO.getFecharegistro().toString()));
+        tipomovimiento.setFechamodificacion(OffsetDateTime.parse(tipomovimientoDTO.getFechamodificacion().toString()));
         tipomovimiento.setIdusuariocrea(tipomovimientoDTO.getIdusuariocrea());
         tipomovimiento.setIdusuariomodifica(tipomovimientoDTO.getIdusuariomodifica());
         tipomovimiento.setIplog(tipomovimientoDTO.getIplog());

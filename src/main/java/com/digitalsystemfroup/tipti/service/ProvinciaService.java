@@ -5,6 +5,8 @@ import com.digitalsystemfroup.tipti.domain.Provincia;
 import com.digitalsystemfroup.tipti.model.ProvinciaDTO;
 import com.digitalsystemfroup.tipti.repos.PaisRepository;
 import com.digitalsystemfroup.tipti.repos.ProvinciaRepository;
+
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Sort;
@@ -62,8 +64,8 @@ public class ProvinciaService {
         provinciaDTO.setCapital(provincia.getCapital());
         provinciaDTO.setEstado(provincia.getEstado());
         provinciaDTO.setIdempresasucursal(provincia.getIdempresasucursal());
-        provinciaDTO.setFecharegistro(provincia.getFecharegistro());
-        provinciaDTO.setFechamodificacion(provincia.getFechamodificacion());
+        provinciaDTO.setFecharegistro(provincia.getFecharegistro().toString());
+        provinciaDTO.setFechamodificacion(provincia.getFechamodificacion().toString());
         provinciaDTO.setIdusuariocrea(provincia.getIdusuariocrea());
         provinciaDTO.setIdusuariomodifica(provincia.getIdusuariomodifica());
         provinciaDTO.setIplog(provincia.getIplog());
@@ -77,8 +79,8 @@ public class ProvinciaService {
         provincia.setCapital(provinciaDTO.getCapital());
         provincia.setEstado(provinciaDTO.getEstado());
         provincia.setIdempresasucursal(provinciaDTO.getIdempresasucursal());
-        provincia.setFecharegistro(provinciaDTO.getFecharegistro());
-        provincia.setFechamodificacion(provinciaDTO.getFechamodificacion());
+        provincia.setFecharegistro(OffsetDateTime.parse(provinciaDTO.getFecharegistro().toString()));
+        provincia.setFechamodificacion(OffsetDateTime.parse(provinciaDTO.getFechamodificacion().toString()));
         provincia.setIdusuariocrea(provinciaDTO.getIdusuariocrea());
         provincia.setIdusuariomodifica(provinciaDTO.getIdusuariomodifica());
         provincia.setIplog(provinciaDTO.getIplog());
