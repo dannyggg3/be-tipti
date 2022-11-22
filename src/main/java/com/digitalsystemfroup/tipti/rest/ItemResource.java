@@ -3,6 +3,7 @@ package com.digitalsystemfroup.tipti.rest;
 import com.digitalsystemfroup.request.CreateProveedorREQUEST;
 import com.digitalsystemfroup.request.productos.CreateInventarioREQUEST;
 import com.digitalsystemfroup.request.productos.CreateProductsItemsREQUEST;
+import com.digitalsystemfroup.tipti.model.ActualizarSaldoDTO;
 import com.digitalsystemfroup.tipti.model.ItemDTO;
 import com.digitalsystemfroup.tipti.service.ItemService;
 import com.digitalsystemfroup.tipti.utils.EcReturn;
@@ -73,6 +74,12 @@ public class ItemResource {
     
   	public EcReturn createInventario(@RequestBody @Valid final CreateInventarioREQUEST productsItems){
     	return itemService.createInventario(productsItems);
+ }
+    
+ @PostMapping("actualizarItems")
+    
+  	public EcReturn actualizarItems(@RequestBody @Valid final ActualizarSaldoDTO productsItems){
+    	return itemService.actualizarItems(productsItems);
  }
 
 }

@@ -21,8 +21,10 @@ import com.digitalsystemfroup.tipti.domain.Tipomovimiento;
 import com.digitalsystemfroup.tipti.domain.Tipoproducto;
 import com.digitalsystemfroup.tipti.domain.Unidadmedida;
 import com.digitalsystemfroup.tipti.exception.ExceptionHandling;
+import com.digitalsystemfroup.tipti.model.ActualizarSaldoDTO;
 import com.digitalsystemfroup.tipti.model.DetalleprecioDTO;
 import com.digitalsystemfroup.tipti.model.ItemDTO;
+import com.digitalsystemfroup.tipti.model.ItemsSaldos;
 import com.digitalsystemfroup.tipti.model.MovimientobodegaitemDTO;
 import com.digitalsystemfroup.tipti.model.ProductoDTO;
 import com.digitalsystemfroup.tipti.model.SaldobodegaitemDTO;
@@ -42,7 +44,11 @@ import com.digitalsystemfroup.tipti.utils.EcReturn;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 
@@ -174,6 +180,111 @@ public class ItemService {
         }
     	
     }
+ 
+ 
+ public EcReturn actualizarItems(final ActualizarSaldoDTO productosItems) {
+	 
+	 EcReturn vl_return = new EcReturn();
+	 
+	 Map<String, Object> jsonReturn = new HashMap<>();
+	 
+	 final List<ItemsSaldos> itemIngresados= new ArrayList<ItemsSaldos>() ;
+	 
+	 final List<ItemsSaldos> itemErroneos= new ArrayList<ItemsSaldos>();
+	 
+	 final Optional<Empresa> empresa =  empresaRepository.findById(productosItems.getIdempresa());
+	 
+	 if(empresa==null) {
+		 vl_return.setCorrectProcess(false);
+		 vl_return.setMessage("No se reconoce la empresa");
+		 
+		 return vl_return;
+	 }
+	 
+	 
+	 try {
+		 
+		 for(ItemsSaldos producto :productosItems.getSaldos()) {
+			 
+			 if(producto.getIditem()!=null && producto.getIditem()>0) {
+				 
+				 final Optional<Item> item =  itemRepository.findById(producto.getIditem());
+				 final Optional<Bodega> bodega =  bodegaRepository.findById(productosItems.getIdBodega());
+				 
+				 
+				 final List<Saldobodegaitem> saldobodegaitem = saldobodegaitemRepository.findByIditemAndIdbodega(item,bodega);
+				 
+				 if(saldobodegaitem!=null && saldobodegaitem.size() >0) {
+					 
+					 saldobodegaitem.get(0).setSaldo(producto.getSaldo());
+					 saldobodegaitem.get(0).setSaldominimo(producto.getSaldominimo());
+					 saldobodegaitemRepository.save(saldobodegaitem.get(0));
+					 itemIngresados.add(producto);
+				 }else {
+					 
+					 itemErroneos.add(producto);
+				 }
+				 
+				 
+				 
+			 }else {
+				 
+
+					 final List<Producto> prod=productoRepository.findByCodigoAndIdempresa(producto.getCodigo(),empresa);
+					 
+					 if(prod!=null && prod.size() >0) {
+						 
+						 final List<Item> item =  itemRepository.findByIdproducto(prod.get(0));
+						 
+						 if(item!=null && item.size() >0) {
+							 
+							 jsonReturn.put("item", item.get(0).getIditem());
+							 
+							 final Optional<Item> itemPro =  itemRepository.findById(item.get(0).getIditem());
+							 final Optional<Bodega> bodega =  bodegaRepository.findById(productosItems.getIdBodega());
+							 
+							 final List<Saldobodegaitem> saldobodegaitem = saldobodegaitemRepository.findByIditemAndIdbodega(itemPro,bodega);
+							 
+							 if(saldobodegaitem!=null && saldobodegaitem.size() >0) {
+								 saldobodegaitem.get(0).setSaldo(producto.getSaldo());
+								 saldobodegaitem.get(0).setSaldominimo(producto.getSaldominimo());
+								 saldobodegaitemRepository.save(saldobodegaitem.get(0));
+								 itemIngresados.add(producto);
+							 }else {
+								 jsonReturn.put("saldo", "no hay el saldo");
+								 itemErroneos.add(producto);
+							 }
+							 
+						 }else {
+							 jsonReturn.put("item", "no hay el item");
+							 itemErroneos.add(producto);
+						 }
+						 
+					 }else {
+						 jsonReturn.put("producto", "no hay el producto");
+						 itemErroneos.add(producto);
+					 }
+				
+			 
+			 }
+			 
+		 }
+		 
+		 vl_return.setCorrectProcess(true);
+		 jsonReturn.put("Ingresados", itemIngresados);
+		 jsonReturn.put("Erroneos", itemErroneos);
+		 vl_return.setData(jsonReturn);
+		 return vl_return;
+		
+	} catch (Exception err) {
+		 return ExceptionHandling.get(err);
+	}
+	 
+	
+	 
+	 
+	
+ }
 
  
  
@@ -449,6 +560,27 @@ public class ItemService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idtipomovimiento not found"));
         movimientobodegaitem.setIdtipomovimiento(idtipomovimiento);
         return movimientobodegaitem;
+    }
+    
+    private Saldobodegaitem mapToEntityBodega(final SaldobodegaitemDTO saldobodegaitemDTO,
+            final Saldobodegaitem saldobodegaitem) {
+        saldobodegaitem.setSaldo(saldobodegaitemDTO.getSaldo());
+        saldobodegaitem.setSaldominimo(saldobodegaitemDTO.getSaldominimo());
+        saldobodegaitem.setMailalerta(saldobodegaitemDTO.getMailalerta());
+        saldobodegaitem.setEstado(saldobodegaitemDTO.getEstado());
+        saldobodegaitem.setIdempresasucursal(saldobodegaitemDTO.getIdempresasucursal());
+        saldobodegaitem.setFecharegistro(OffsetDateTime.parse(saldobodegaitemDTO.getFecharegistro().toString()));
+        saldobodegaitem.setFechamodificacion(OffsetDateTime.parse(saldobodegaitemDTO.getFechamodificacion().toString()));
+        saldobodegaitem.setIdusuariocrea(saldobodegaitemDTO.getIdusuariocrea());
+        saldobodegaitem.setIdusuariomodifica(saldobodegaitemDTO.getIdusuariomodifica());
+        saldobodegaitem.setIplog(saldobodegaitemDTO.getIplog());
+        final Bodega idbodega = saldobodegaitemDTO.getIdbodega() == null ? null : bodegaRepository.findById(saldobodegaitemDTO.getIdbodega())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idbodega not found"));
+        saldobodegaitem.setIdbodega(idbodega);
+        final Item iditem = saldobodegaitemDTO.getIditem() == null ? null : itemRepository.findById(saldobodegaitemDTO.getIditem())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "iditem not found"));
+        saldobodegaitem.setIditem(iditem);
+        return saldobodegaitem;
     }
     
    
