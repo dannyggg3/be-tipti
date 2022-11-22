@@ -238,7 +238,7 @@ public class ItemService {
 						 
 						 if(item!=null && item.size() >0) {
 							 
-							 jsonReturn.put("item", item.get(0).getIditem());
+						
 							 
 							 final Optional<Item> itemPro =  itemRepository.findById(item.get(0).getIditem());
 							 final Optional<Bodega> bodega =  bodegaRepository.findById(productosItems.getIdBodega());
@@ -251,17 +251,17 @@ public class ItemService {
 								 saldobodegaitemRepository.save(saldobodegaitem.get(0));
 								 itemIngresados.add(producto);
 							 }else {
-								 jsonReturn.put("saldo", "no hay el saldo");
+								
 								 itemErroneos.add(producto);
 							 }
 							 
 						 }else {
-							 jsonReturn.put("item", "no hay el item");
+						
 							 itemErroneos.add(producto);
 						 }
 						 
 					 }else {
-						 jsonReturn.put("producto", "no hay el producto");
+					
 						 itemErroneos.add(producto);
 					 }
 				
