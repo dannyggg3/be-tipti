@@ -56,7 +56,7 @@ public class Bodega {
     private String telefono;
 
     @Column(length = 50)
-    private String ubicaciongeogafica;
+    private String ubicaciongeografica;
 
     @Column(nullable = false, length = 3)
     private String estado;
@@ -170,12 +170,12 @@ public class Bodega {
         this.telefono = telefono;
     }
 
-    public String getUbicaciongeogafica() {
-        return ubicaciongeogafica;
+    public String getUbicaciongeografica() {
+        return ubicaciongeografica;
     }
 
-    public void setUbicaciongeogafica(final String ubicaciongeogafica) {
-        this.ubicaciongeogafica = ubicaciongeogafica;
+    public void setUbicaciongeografica(final String ubicaciongeografica) {
+        this.ubicaciongeografica = ubicaciongeografica;
     }
 
     public String getEstado() {

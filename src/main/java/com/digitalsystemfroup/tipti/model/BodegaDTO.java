@@ -32,7 +32,7 @@ public class BodegaDTO {
     private String telefono;
 
     @Size(max = 50)
-    private String ubicaciongeogafica;
+    private String ubicaciongeografica;
 
     @NotNull
     @Size(max = 3)
@@ -138,12 +138,12 @@ public class BodegaDTO {
         this.telefono = telefono;
     }
 
-    public String getUbicaciongeogafica() {
-        return ubicaciongeogafica;
+    public String getUbicaciongeografica() {
+        return ubicaciongeografica;
     }
 
-    public void setUbicaciongeogafica(final String ubicaciongeogafica) {
-        this.ubicaciongeogafica = ubicaciongeogafica;
+    public void setUbicaciongeografica(final String ubicaciongeografica) {
+        this.ubicaciongeografica = ubicaciongeografica;
     }
 
     public String getEstado() {

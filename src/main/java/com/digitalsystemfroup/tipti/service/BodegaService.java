@@ -82,7 +82,7 @@ public class BodegaService {
         bodegaDTO.setBodegaprincipal(bodega.getBodegaprincipal());
         bodegaDTO.setDireccion(bodega.getDireccion());
         bodegaDTO.setTelefono(bodega.getTelefono());
-        bodegaDTO.setUbicaciongeogafica(bodega.getUbicaciongeogafica());
+        bodegaDTO.setUbicaciongeografica(bodega.getUbicaciongeografica());
         bodegaDTO.setEstado(bodega.getEstado());
         bodegaDTO.setFecharegistro(bodega.getFecharegistro().toString());
         bodegaDTO.setFechamodificacion(bodega.getFechamodificacion().toString());
@@ -105,7 +105,7 @@ public class BodegaService {
         bodega.setBodegaprincipal(bodegaDTO.getBodegaprincipal());
         bodega.setDireccion(bodegaDTO.getDireccion());
         bodega.setTelefono(bodegaDTO.getTelefono());
-        bodega.setUbicaciongeogafica(bodegaDTO.getUbicaciongeogafica());
+        bodega.setUbicaciongeografica(bodegaDTO.getUbicaciongeografica());
         bodega.setEstado(bodegaDTO.getEstado());
         bodega.setFecharegistro(OffsetDateTime.parse(bodegaDTO.getFecharegistro().toString()));
         bodega.setFechamodificacion(OffsetDateTime.parse(bodegaDTO.getFechamodificacion().toString()));
