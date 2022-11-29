@@ -23,9 +23,11 @@ import com.digitalsystemfroup.tipti.domain.Tipoproducto;
 import com.digitalsystemfroup.tipti.domain.Unidadmedida;
 import com.digitalsystemfroup.tipti.exception.ExceptionHandling;
 import com.digitalsystemfroup.tipti.model.ActualizarSaldoDTO;
+import com.digitalsystemfroup.tipti.model.DesactivarItemDTO;
 import com.digitalsystemfroup.tipti.model.DetalleprecioDTO;
 import com.digitalsystemfroup.tipti.model.FotografiaitemDTO;
 import com.digitalsystemfroup.tipti.model.ItemDTO;
+import com.digitalsystemfroup.tipti.model.ItemDesactivarDTO;
 import com.digitalsystemfroup.tipti.model.ItemsSaldos;
 import com.digitalsystemfroup.tipti.model.MovimientobodegaitemDTO;
 import com.digitalsystemfroup.tipti.model.ProductoDTO;
@@ -283,6 +285,92 @@ public class ItemService {
 				
 			 
 			 }
+			 
+		 }
+		 
+		 vl_return.setCorrectProcess(true);
+		 jsonReturn.put("Ingresados", itemIngresados);
+		 jsonReturn.put("Erroneos", itemErroneos);
+		 vl_return.setData(jsonReturn);
+		 return vl_return;
+		
+	} catch (Exception err) {
+		 return ExceptionHandling.get(err);
+	}
+	 
+	
+	 
+	 
+	
+ }
+
+ 
+ 
+ public EcReturn desactivarItems(final DesactivarItemDTO productosItems) {
+	 
+	 EcReturn vl_return = new EcReturn();
+	 
+	 Map<String, Object> jsonReturn = new HashMap<>();
+	 
+	 final List<ItemDesactivarDTO> itemIngresados= new ArrayList<ItemDesactivarDTO>() ;
+	 
+	 final List<ItemDesactivarDTO> itemErroneos= new ArrayList<ItemDesactivarDTO>();
+	 
+	 final Optional<Empresa> empresa =  empresaRepository.findById(productosItems.getIdempresa());
+	 
+	 if(empresa==null) {
+		 vl_return.setCorrectProcess(false);
+		 vl_return.setMessage("No se reconoce la empresa");
+		 
+		 return vl_return;
+	 }
+	 
+	 
+	 try {
+		 
+		 for(ItemDesactivarDTO producto:productosItems.getItems()) {
+			 
+				 
+
+					 final List<Producto> prod=productoRepository.findByCodigoAndIdempresa(producto.getCodigo(),empresa);
+					 
+					 if(prod!=null && prod.size() >0) {
+						 
+						 final List<Item> item =  itemRepository.findByIdproducto(prod.get(0));
+
+						 if(item!=null && item.size() >0) {
+							
+							 Long idItem=item.get(0).getIditem();
+							
+							 Item itemPro = itemRepository.findById(idItem)
+						                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+							 if(itemPro!=null ) {
+								 
+								 itemPro.setEstado(producto.isDisponoble()==true ? "ACT":"INA");
+								 itemPro.setNovedad(producto.getMotivo());
+								 itemPro.setNomostrarenapp(producto.isNomostrarenapp());
+								 itemRepository.save(itemPro);
+								
+
+								 itemIngresados.add(producto);
+							 }else {
+								
+								 itemErroneos.add(producto);
+							 }
+							 
+						 }else {
+						
+							 itemErroneos.add(producto);
+						 }
+						 
+					 }else {
+					
+						 itemErroneos.add(producto);
+					 }
+				
+			 
+			 
 			 
 		 }
 		 
