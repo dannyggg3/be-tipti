@@ -10,6 +10,7 @@ import com.digitalsystemfroup.tipti.domain.Categoria;
 import com.digitalsystemfroup.tipti.domain.Detalleorden;
 import com.digitalsystemfroup.tipti.domain.Detalleprecio;
 import com.digitalsystemfroup.tipti.domain.Empresa;
+import com.digitalsystemfroup.tipti.domain.Fotografiaitem;
 import com.digitalsystemfroup.tipti.domain.Item;
 import com.digitalsystemfroup.tipti.domain.Marca;
 import com.digitalsystemfroup.tipti.domain.Movimientobodegaitem;
@@ -23,6 +24,7 @@ import com.digitalsystemfroup.tipti.domain.Unidadmedida;
 import com.digitalsystemfroup.tipti.exception.ExceptionHandling;
 import com.digitalsystemfroup.tipti.model.ActualizarSaldoDTO;
 import com.digitalsystemfroup.tipti.model.DetalleprecioDTO;
+import com.digitalsystemfroup.tipti.model.FotografiaitemDTO;
 import com.digitalsystemfroup.tipti.model.ItemDTO;
 import com.digitalsystemfroup.tipti.model.ItemsSaldos;
 import com.digitalsystemfroup.tipti.model.MovimientobodegaitemDTO;
@@ -32,6 +34,7 @@ import com.digitalsystemfroup.tipti.repos.BodegaRepository;
 import com.digitalsystemfroup.tipti.repos.CategoriaRepository;
 import com.digitalsystemfroup.tipti.repos.DetalleprecioRepository;
 import com.digitalsystemfroup.tipti.repos.EmpresaRepository;
+import com.digitalsystemfroup.tipti.repos.FotografiaitemRepository;
 import com.digitalsystemfroup.tipti.repos.ItemRepository;
 import com.digitalsystemfroup.tipti.repos.MarcaRepository;
 import com.digitalsystemfroup.tipti.repos.MovimientobodegaitemRepository;
@@ -73,7 +76,7 @@ public class ItemService {
     private final SaldobodegaitemRepository saldobodegaitemRepository;
     private final MovimientobodegaitemRepository movimientobodegaitemRepository;
     private final TipomovimientoRepository tipomovimientoRepository;
-    
+    private final FotografiaitemRepository fotografiaitemRepository;
     
 
     public ItemService(final ItemRepository itemRepository, final MarcaRepository marcaRepository,
@@ -86,7 +89,8 @@ public class ItemService {
             final BodegaRepository bodegaRepository,
             final SaldobodegaitemRepository saldobodegaitemRepository, 
             final MovimientobodegaitemRepository movimientobodegaitemRepository,
-            final TipomovimientoRepository tipomovimientoRepository
+            final TipomovimientoRepository tipomovimientoRepository,
+            final FotografiaitemRepository fotografiaitemRepository
            ) {
 	        this.itemRepository = itemRepository;
 	        this.marcaRepository = marcaRepository;
@@ -100,6 +104,7 @@ public class ItemService {
 	        this.saldobodegaitemRepository = saldobodegaitemRepository;
 	        this.movimientobodegaitemRepository = movimientobodegaitemRepository;
 	        this.tipomovimientoRepository = tipomovimientoRepository;
+                this.fotografiaitemRepository = fotografiaitemRepository;
     }
 
     public List<ItemDTO> findAll() {
@@ -235,20 +240,31 @@ public class ItemService {
 					 if(prod!=null && prod.size() >0) {
 						 
 						 final List<Item> item =  itemRepository.findByIdproducto(prod.get(0));
+
+                                                
+           
 						 
 						 if(item!=null && item.size() >0) {
-							 
-						
-							 
+							
 							 final Optional<Item> itemPro =  itemRepository.findById(item.get(0).getIditem());
 							 final Optional<Bodega> bodega =  bodegaRepository.findById(productosItems.getIdBodega());
 							 
 							 final List<Saldobodegaitem> saldobodegaitem = saldobodegaitemRepository.findByIditemAndIdbodega(itemPro,bodega);
-							 
+					
+                                                         final List<Detalleprecio> detalleprecio = detalleprecioRepository.findByIditem(item.get(0));
+
 							 if(saldobodegaitem!=null && saldobodegaitem.size() >0) {
 								 saldobodegaitem.get(0).setSaldo(producto.getSaldo());
 								 saldobodegaitem.get(0).setSaldominimo(producto.getSaldominimo());
 								 saldobodegaitemRepository.save(saldobodegaitem.get(0));
+
+                                                                 if(detalleprecio!=null && detalleprecio.size()>0){
+                                                                        detalleprecio.get(0).setPrecionoafiliado(producto.getPrecionoafiliado());
+                                                                        detalleprecio.get(0).setPrecioafiliado(producto.getPrecioafiliado());
+                                                                        detalleprecioRepository.save(detalleprecio.get(0));
+                                                                 }
+                                                                 
+
 								 itemIngresados.add(producto);
 							 }else {
 								
@@ -363,7 +379,7 @@ public class ItemService {
 		 	 movimientoDTO.setDescripcion("CARGA INICIAL");
 		 	 movimientoDTO.setCantidad(saldobodegaitem.getSaldo());
 		 	 movimientoDTO.setSaldo(saldobodegaitem.getSaldo());
-		 	 movimientoDTO.setPreciounitario(detalleprecio.getPrecioventa());
+		 	 movimientoDTO.setPreciounitario(detalleprecio.getPrecionoafiliado());
 		 	 movimientoDTO.setPreciocosto(detalleprecio.getPreciocosto());
 		 	 movimientoDTO.setPrecioinventario(new BigDecimal("0"));
 		 	 movimientoDTO.setTotal(new BigDecimal("0"));
@@ -382,8 +398,24 @@ public class ItemService {
  	          
  	          mapToEntityMovimiento(movimientoDTO,movimientobodegaitem);
  	          movimientobodegaitemRepository.save(movimientobodegaitem).getIdmovimientobodegaitem();
- 	           
+
+                  FotografiaitemDTO fotografiaitemDTO=new FotografiaitemDTO();
+                  fotografiaitemDTO.setIditem(item.getIditem());
+                  fotografiaitemDTO.setAnexado(true);
+                  fotografiaitemDTO.setEstado("ACT");
+                  fotografiaitemDTO.setIdempresasucursal(productosItems.getIdempresasucursal());
+                  fotografiaitemDTO.setFecharegistro(OffsetDateTime.now().toString());
+                  fotografiaitemDTO.setFechamodificacion(OffsetDateTime.now().toString());
+                  fotografiaitemDTO.setIdusuariocrea(productosItems.getIdUsuario());
+                  fotografiaitemDTO.setIdusuariomodifica(productosItems.getIdUsuario());
+                  fotografiaitemDTO.setIplog(productosItems.getIplog());
+                  fotografiaitemDTO.setUrlimagen(productoItem.getItem().getUrlimagen());
+
  	           //CARGA INICIAL MOVIMIENTO 1
+
+                    final Fotografiaitem fotografiaitem = new Fotografiaitem();
+                    mapToEntityFoto(fotografiaitemDTO, fotografiaitem);
+                    fotografiaitemRepository.save(fotografiaitem).getIdfotografiaitem();
  	           
  	    	}
  			 
@@ -428,6 +460,12 @@ public class ItemService {
         itemDTO.setIplog(item.getIplog());
         itemDTO.setIdmarca(item.getIdmarca() == null ? null : item.getIdmarca().getIdmarca());
         itemDTO.setIdproducto(item.getIdproducto() == null ? null : item.getIdproducto().getIdproducto());
+        itemDTO.setFabricante(item.getFabricante());
+        itemDTO.setStockdisponible(item.getStockdisponible());
+        itemDTO.setSuscriptionittem(item.getSuscriptionittem());
+        itemDTO.setBulk(item.getBulk());
+        itemDTO.setNomostrarenapp(item.getNomostrarenapp());
+        itemDTO.setNovedad(item.getNovedad());
         return itemDTO;
     }
 
@@ -454,6 +492,13 @@ public class ItemService {
         final Producto idproducto = itemDTO.getIdproducto() == null ? null : productoRepository.findById(itemDTO.getIdproducto())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idproducto not found"));
         item.setIdproducto(idproducto);
+        item.setFabricante(itemDTO.getFabricante());
+        item.setStockdisponible(itemDTO.getStockdisponible());
+        item.setSuscriptionittem(itemDTO.getSuscriptionittem());
+        item.setBulk(itemDTO.getBulk());
+        item.setNomostrarenapp(itemDTO.getNomostrarenapp());
+        item.setNovedad(itemDTO.getNovedad());
+
         return item;
     }
     
@@ -490,8 +535,10 @@ public class ItemService {
     private Detalleprecio mapToEntityPrecio(final DetalleprecioDTO detalleprecioDTO,
             final Detalleprecio detalleprecio) {
         detalleprecio.setPreciocosto(detalleprecioDTO.getPreciocosto());
-        detalleprecio.setPrecioventa(detalleprecioDTO.getPrecioventa());
-        detalleprecio.setPreciomayoreo(detalleprecioDTO.getPreciomayoreo());
+        detalleprecio.setPrecionoafiliado(detalleprecioDTO.getPrecionoafiliado());
+        detalleprecio.setPrecioafiliado(detalleprecioDTO.getPrecioafiliado());
+        detalleprecio.setPrecionoafiliadofinal(detalleprecioDTO.getPrecionoafiliadofinal());
+        detalleprecio.setPrecioafiliadofinal(detalleprecioDTO.getPrecioafiliadofinal());
         detalleprecio.setPreciopromocion(detalleprecioDTO.getPreciopromocion());
         detalleprecio.setCantidadpormayor(detalleprecioDTO.getCantidadpormayor());
         detalleprecio.setComentario(detalleprecioDTO.getComentario());
@@ -581,6 +628,24 @@ public class ItemService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "iditem not found"));
         saldobodegaitem.setIditem(iditem);
         return saldobodegaitem;
+    }
+
+    private Fotografiaitem mapToEntityFoto(final FotografiaitemDTO fotografiaitemDTO,
+            final Fotografiaitem fotografiaitem) {
+        fotografiaitem.setIddocumento(fotografiaitemDTO.getIddocumento());
+        fotografiaitem.setAnexado(fotografiaitemDTO.getAnexado());
+        fotografiaitem.setEstado(fotografiaitemDTO.getEstado());
+        fotografiaitem.setIdempresasucursal(fotografiaitemDTO.getIdempresasucursal());
+        fotografiaitem.setFecharegistro(OffsetDateTime.parse(fotografiaitemDTO.getFecharegistro().toString()));
+        fotografiaitem.setFechamodificacion(OffsetDateTime.parse(fotografiaitemDTO.getFechamodificacion().toString()));
+        fotografiaitem.setIdusuariocrea(fotografiaitemDTO.getIdusuariocrea());
+        fotografiaitem.setIdusuariomodifica(fotografiaitemDTO.getIdusuariomodifica());
+        fotografiaitem.setIplog(fotografiaitemDTO.getIplog());
+        fotografiaitem.setUrlimagen(fotografiaitemDTO.getUrlimagen());
+        final Item iditem = fotografiaitemDTO.getIditem() == null ? null : itemRepository.findById(fotografiaitemDTO.getIditem())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "iditem not found"));
+        fotografiaitem.setIditem(iditem);
+        return fotografiaitem;
     }
     
    

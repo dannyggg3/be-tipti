@@ -66,6 +66,7 @@ public class IvaService {
         ivaDTO.setIdusuariocrea(iva.getIdusuariocrea());
         ivaDTO.setIdusuariomodifica(iva.getIdusuariomodifica());
         ivaDTO.setIplog(iva.getIplog());
+        ivaDTO.setIdpais(iva.getIdpais());
         return ivaDTO;
     }
 
@@ -82,6 +83,7 @@ public class IvaService {
         iva.setIdusuariocrea(ivaDTO.getIdusuariocrea());
         iva.setIdusuariomodifica(ivaDTO.getIdusuariomodifica());
         iva.setIplog(ivaDTO.getIplog());
+        iva.setIdpais(ivaDTO.getIdpais());
         return iva;
     }
 

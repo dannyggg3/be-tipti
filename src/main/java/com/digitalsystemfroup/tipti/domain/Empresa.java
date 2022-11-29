@@ -85,6 +85,9 @@ public class Empresa {
     @Column(nullable = false)
     private Boolean aplicaivaferiado;
 
+    @Column(nullable = false)
+    private Long idpais;
+
     @OneToMany(mappedBy = "idempresa")
     private Set<Bodega> idempresaBodegas;
 
@@ -112,6 +115,14 @@ public class Empresa {
 
     public void setIdempresa(final Long idempresa) {
         this.idempresa = idempresa;
+    }
+
+    public Long getIdpais() {
+        return idpais;
+    }
+
+    public void setIdpais(final Long idpais) {
+        this.idpais = idpais;
     }
 
     public String getRuc() {

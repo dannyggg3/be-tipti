@@ -34,10 +34,16 @@ public class Detalleprecio {
     private BigDecimal preciocosto;
 
     @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal precioventa;
+    private BigDecimal precionoafiliado;
 
     @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal preciomayoreo;
+    private BigDecimal precioafiliado;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal precionoafiliadofinal;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal precioafiliadofinal;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal preciopromocion;
@@ -104,20 +110,39 @@ public class Detalleprecio {
         this.preciocosto = preciocosto;
     }
 
-    public BigDecimal getPrecioventa() {
-        return precioventa;
+    
+    public BigDecimal getPrecionoafiliadofinal () {
+        return precionoafiliadofinal ;
     }
 
-    public void setPrecioventa(final BigDecimal precioventa) {
-        this.precioventa = precioventa;
+    public void setPrecionoafiliadofinal (final BigDecimal precionoafiliadofinal ) {
+        this.precionoafiliadofinal  = precionoafiliadofinal ;
     }
 
-    public BigDecimal getPreciomayoreo() {
-        return preciomayoreo;
+
+    public BigDecimal getPrecioafiliadofinal  () {
+        return precioafiliadofinal  ;
     }
 
-    public void setPreciomayoreo(final BigDecimal preciomayoreo) {
-        this.preciomayoreo = preciomayoreo;
+    public void setPrecioafiliadofinal  (final BigDecimal precioafiliadofinal  ) {
+        this.precioafiliadofinal   = precioafiliadofinal  ;
+    }
+
+
+    public BigDecimal getPrecionoafiliado() {
+        return precionoafiliado;
+    }
+
+    public void setPrecionoafiliado(final BigDecimal precionoafiliado) {
+        this.precionoafiliado = precionoafiliado;
+    }
+
+    public BigDecimal getPrecioafiliado() {
+        return precioafiliado;
+    }
+
+    public void setPrecioafiliado(final BigDecimal precioafiliado) {
+        this.precioafiliado = precioafiliado;
     }
 
     public BigDecimal getPreciopromocion() {

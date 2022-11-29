@@ -73,6 +73,7 @@ public class EmpresaService {
         empresaDTO.setIdusuariomodifica(empresa.getIdusuariomodifica());
         empresaDTO.setIplog(empresa.getIplog());
         empresaDTO.setAplicaivaferiado(empresa.getAplicaivaferiado());
+        empresaDTO.setIdpais(empresa.getIdpais());
         return empresaDTO;
     }
 
@@ -96,6 +97,7 @@ public class EmpresaService {
         empresa.setIdusuariomodifica(empresaDTO.getIdusuariomodifica());
         empresa.setIplog(empresaDTO.getIplog());
         empresa.setAplicaivaferiado(empresaDTO.getAplicaivaferiado());
+        empresa.setIdpais(empresaDTO.getIdpais());
         return empresa;
     }
 

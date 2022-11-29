@@ -61,8 +61,10 @@ public class DetalleprecioService {
             final DetalleprecioDTO detalleprecioDTO) {
         detalleprecioDTO.setIddetalleprecio(detalleprecio.getIddetalleprecio());
         detalleprecioDTO.setPreciocosto(detalleprecio.getPreciocosto());
-        detalleprecioDTO.setPrecioventa(detalleprecio.getPrecioventa());
-        detalleprecioDTO.setPreciomayoreo(detalleprecio.getPreciomayoreo());
+        detalleprecioDTO.setPrecionoafiliado(detalleprecio.getPrecionoafiliado());
+        detalleprecioDTO.setPrecioafiliado(detalleprecio.getPrecioafiliado());
+        detalleprecioDTO.setPrecionoafiliadofinal(detalleprecio.getPrecionoafiliadofinal());
+        detalleprecioDTO.setPrecioafiliadofinal(detalleprecio.getPrecioafiliadofinal());
         detalleprecioDTO.setPreciopromocion(detalleprecio.getPreciopromocion());
         detalleprecioDTO.setCantidadpormayor(detalleprecio.getCantidadpormayor());
         detalleprecioDTO.setComentario(detalleprecio.getComentario());
@@ -85,8 +87,10 @@ public class DetalleprecioService {
     private Detalleprecio mapToEntity(final DetalleprecioDTO detalleprecioDTO,
             final Detalleprecio detalleprecio) {
         detalleprecio.setPreciocosto(detalleprecioDTO.getPreciocosto());
-        detalleprecio.setPrecioventa(detalleprecioDTO.getPrecioventa());
-        detalleprecio.setPreciomayoreo(detalleprecioDTO.getPreciomayoreo());
+        detalleprecio.setPrecionoafiliado(detalleprecioDTO.getPrecionoafiliado());
+        detalleprecio.setPrecioafiliado(detalleprecioDTO.getPrecioafiliado());
+        detalleprecio.setPrecionoafiliadofinal(detalleprecioDTO.getPrecionoafiliadofinal());
+        detalleprecio.setPrecioafiliadofinal(detalleprecioDTO.getPrecioafiliadofinal());
         detalleprecio.setPreciopromocion(detalleprecioDTO.getPreciopromocion());
         detalleprecio.setCantidadpormayor(detalleprecioDTO.getCantidadpormayor());
         detalleprecio.setComentario(detalleprecioDTO.getComentario().toString());

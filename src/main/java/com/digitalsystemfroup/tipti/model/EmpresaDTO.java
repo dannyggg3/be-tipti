@@ -69,6 +69,10 @@ public class EmpresaDTO {
     @NotNull
     private Boolean aplicaivaferiado;
 
+
+    @NotNull
+    private Long  idpais;
+
     public Long getIdempresa() {
         return idempresa;
     }
@@ -76,6 +80,16 @@ public class EmpresaDTO {
     public void setIdempresa(final Long idempresa) {
         this.idempresa = idempresa;
     }
+
+
+    public Long getIdpais() {
+        return idpais;
+    }
+
+    public void setIdpais(final Long idpais) {
+        this.idpais = idpais;
+    }
+
 
     public String getRuc() {
         return ruc;

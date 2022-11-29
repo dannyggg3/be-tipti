@@ -79,6 +79,27 @@ public class Item {
     @Column(nullable = false, length = 20)
     private String iplog;
 
+
+    @Column(columnDefinition = "text")
+    private String fabricante;
+    
+    @Column(nullable = false)
+    private Boolean stockdisponible;
+
+    @Column(nullable = false)
+    private Boolean suscriptionittem;
+
+    @Column(nullable = false)
+    private Boolean bulk;
+
+    @Column(nullable = false)
+    private Boolean nomostrarenapp;
+
+    @Column(columnDefinition = "text")
+    private String novedad;
+
+
+
     @OneToMany(mappedBy = "iditem")
     private Set<Caracteristicaitem> iditemCaracteristicaitems;
 
@@ -294,5 +315,54 @@ public class Item {
     public void setIditemSaldobodegaitems(final Set<Saldobodegaitem> iditemSaldobodegaitems) {
         this.iditemSaldobodegaitems = iditemSaldobodegaitems;
     }
+    
+    public String getFabricante() {
+		return fabricante;
+	}
+
+	public void setFabricante(String fabricante) {
+		this.fabricante = fabricante;
+	}
+
+	public Boolean getStockdisponible() {
+		return stockdisponible;
+	}
+
+	public void setStockdisponible(Boolean stockdisponible) {
+		this.stockdisponible = stockdisponible;
+	}
+
+	public Boolean getSuscriptionittem() {
+		return suscriptionittem;
+	}
+
+	public void setSuscriptionittem(Boolean suscriptionittem) {
+		this.suscriptionittem = suscriptionittem;
+	}
+
+	public Boolean getBulk() {
+		return bulk;
+	}
+
+	public void setBulk(Boolean bulk) {
+		this.bulk = bulk;
+	}
+
+	public Boolean getNomostrarenapp() {
+		return nomostrarenapp;
+	}
+
+	public void setNomostrarenapp(Boolean nomostrarenapp) {
+		this.nomostrarenapp = nomostrarenapp;
+	}
+
+	public String getNovedad() {
+		return novedad;
+	}
+
+	public void setNovedad(String novedad) {
+		this.novedad = novedad;
+	}
+
 
 }

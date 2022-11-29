@@ -23,13 +23,26 @@ public class DetalleprecioDTO {
     @Digits(integer = 12, fraction = 2)
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     @Schema(type = "string", example = "34.08")
-    private BigDecimal precioventa;
+    private BigDecimal precionoafiliado;
 
     @NotNull
     @Digits(integer = 12, fraction = 2)
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     @Schema(type = "string", example = "74.08")
-    private BigDecimal preciomayoreo;
+    private BigDecimal precioafiliado;
+
+
+    @NotNull
+    @Digits(integer = 12, fraction = 2)
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
+    @Schema(type = "string", example = "74.08")
+    private BigDecimal precionoafiliadofinal;
+
+    @NotNull
+    @Digits(integer = 12, fraction = 2)
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
+    @Schema(type = "string", example = "74.08")
+    private BigDecimal precioafiliadofinal;
 
     @NotNull
     @Digits(integer = 12, fraction = 2)
@@ -95,20 +108,37 @@ public class DetalleprecioDTO {
         this.preciocosto = preciocosto;
     }
 
-    public BigDecimal getPrecioventa() {
-        return precioventa;
+    public BigDecimal getPrecionoafiliadofinal () {
+        return precionoafiliadofinal ;
     }
 
-    public void setPrecioventa(final BigDecimal precioventa) {
-        this.precioventa = precioventa;
+    public void setPrecionoafiliadofinal (final BigDecimal precionoafiliadofinal ) {
+        this.precionoafiliadofinal  = precionoafiliadofinal ;
     }
 
-    public BigDecimal getPreciomayoreo() {
-        return preciomayoreo;
+
+    public BigDecimal getPrecioafiliadofinal  () {
+        return precioafiliadofinal  ;
     }
 
-    public void setPreciomayoreo(final BigDecimal preciomayoreo) {
-        this.preciomayoreo = preciomayoreo;
+    public void setPrecioafiliadofinal  (final BigDecimal precioafiliadofinal  ) {
+        this.precioafiliadofinal   = precioafiliadofinal  ;
+    }
+
+    public BigDecimal getPrecionoafiliado() {
+        return precionoafiliado;
+    }
+
+    public void setPrecionoafiliado(final BigDecimal precionoafiliado) {
+        this.precionoafiliado = precionoafiliado;
+    }
+
+    public BigDecimal getPrecioafiliado() {
+        return precioafiliado;
+    }
+
+    public void setPrecioafiliado(final BigDecimal precioafiliado) {
+        this.precioafiliado = precioafiliado;
     }
 
     public BigDecimal getPreciopromocion() {

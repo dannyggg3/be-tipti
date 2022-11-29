@@ -1,6 +1,8 @@
 package com.digitalsystemfroup.tipti.model;
 
 import java.time.OffsetDateTime;
+
+import javax.persistence.Column;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 
@@ -64,6 +66,85 @@ public class ItemDTO {
 
    
     private Long idproducto;
+    
+	private String fabricante;
+    
+    @NotNull
+    private Boolean stockdisponible;
+
+    @NotNull
+    private Boolean suscriptionittem;
+
+    @NotNull
+    private Boolean bulk;
+
+    @NotNull
+    private Boolean nomostrarenapp;
+
+    private String novedad;
+
+
+    private String urlimagen;
+
+    public String getUrlimagen() {
+		return urlimagen;
+	}
+
+	public void setUrlimagen(String urlimagen) {
+		this.urlimagen = urlimagen;
+	}
+    
+    
+  
+    public String getFabricante() {
+		return fabricante;
+	}
+
+	public void setFabricante(String fabricante) {
+		this.fabricante = fabricante;
+	}
+
+	public Boolean getStockdisponible() {
+		return stockdisponible;
+	}
+
+	public void setStockdisponible(Boolean stockdisponible) {
+		this.stockdisponible = stockdisponible;
+	}
+
+	public Boolean getSuscriptionittem() {
+		return suscriptionittem;
+	}
+
+	public void setSuscriptionittem(Boolean suscriptionittem) {
+		this.suscriptionittem = suscriptionittem;
+	}
+
+	public Boolean getBulk() {
+		return bulk;
+	}
+
+	public void setBulk(Boolean bulk) {
+		this.bulk = bulk;
+	}
+
+	public Boolean getNomostrarenapp() {
+		return nomostrarenapp;
+	}
+
+	public void setNomostrarenapp(Boolean nomostrarenapp) {
+		this.nomostrarenapp = nomostrarenapp;
+	}
+
+	public String getNovedad() {
+		return novedad;
+	}
+
+	public void setNovedad(String novedad) {
+		this.novedad = novedad;
+	}
+
+    
 
     public Long getIditem() {
         return iditem;

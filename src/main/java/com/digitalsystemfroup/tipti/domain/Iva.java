@@ -63,12 +63,23 @@ public class Iva {
     @Column(nullable = false, length = 20)
     private String iplog;
 
+    @Column(nullable = false)
+    private Long idpais;
+
     public Long getIdiva() {
         return idiva;
     }
 
     public void setIdiva(final Long idiva) {
         this.idiva = idiva;
+    }
+
+    public Long getIdpais() {
+        return idpais;
+    }
+
+    public void setIdpais(final Long idpais) {
+        this.idpais = idpais;
     }
 
     public Integer getTipo() {

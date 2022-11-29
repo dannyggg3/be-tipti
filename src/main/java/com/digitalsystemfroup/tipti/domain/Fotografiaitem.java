@@ -56,7 +56,18 @@ public class Fotografiaitem {
     @Column(nullable = false, length = 20)
     private String iplog;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @Column(nullable = false)
+    private String urlimagen;
+
+    public String getUrlimagen() {
+		return urlimagen;
+	}
+
+	public void setUrlimagen(String urlimagen) {
+		this.urlimagen = urlimagen;
+	}
+
+	@ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "iditem", nullable = false)
     private Item iditem;
 

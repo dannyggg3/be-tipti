@@ -1,5 +1,7 @@
 package com.digitalsystemfroup.tipti.model;
 
+import java.math.BigDecimal;
+
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 
@@ -16,6 +18,30 @@ public class ItemsSaldos {
 	    private Long iditem;
 	    
 	    private String codigo;
+
+		@NotNull
+	    private BigDecimal precionoafiliado;
+		
+		@NotNull
+	    private BigDecimal precioafiliado;
+
+		public BigDecimal getPrecionoafiliado() {
+			return precionoafiliado;
+		}
+
+		public void setPrecionoafiliado(BigDecimal precionoafiliado) {
+			this.precionoafiliado = precionoafiliado;
+		}
+
+		public BigDecimal getPrecioafiliado() {
+			return precioafiliado;
+		}
+
+		public void setPrecioafiliado(BigDecimal precioafiliado) {
+			this.precioafiliado = precioafiliado;
+		}
+
+		
 
 	
 

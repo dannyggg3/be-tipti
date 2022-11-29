@@ -52,12 +52,23 @@ public class IvaDTO {
     @Size(max = 20)
     private String iplog;
 
+    @NotNull
+    private Long idpais;
+
     public Long getIdiva() {
         return idiva;
     }
 
     public void setIdiva(final Long idiva) {
         this.idiva = idiva;
+    }
+
+    public Long getIdpais() {
+        return idpais;
+    }
+
+    public void setIdpais(final Long idpais) {
+        this.idpais = idpais;
     }
 
     public Integer getTipo() {

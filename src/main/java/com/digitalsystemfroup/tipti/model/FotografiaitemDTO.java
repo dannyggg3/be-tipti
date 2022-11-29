@@ -9,7 +9,7 @@ public class FotografiaitemDTO {
 
     private Long idfotografiaitem;
 
-    @NotNull
+    
     private Long iddocumento;
 
     @NotNull
@@ -40,6 +40,19 @@ public class FotografiaitemDTO {
 
     @NotNull
     private Long iditem;
+
+
+    @NotNull
+    private String urlimagen;
+
+    public String getUrlimagen() {
+		return urlimagen;
+	}
+
+	public void setUrlimagen(String urlimagen) {
+		this.urlimagen = urlimagen;
+	}
+
 
     public Long getIdfotografiaitem() {
         return idfotografiaitem;
