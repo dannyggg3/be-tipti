@@ -86,12 +86,32 @@ public class ItemDTO {
 
     private String urlimagen;
 
+    private String urlimagen2;
+
+    private String urlimagen3;
+
     public String getUrlimagen() {
 		return urlimagen;
 	}
 
 	public void setUrlimagen(String urlimagen) {
 		this.urlimagen = urlimagen;
+	}
+
+    public String getUrlimagen2() {
+		return urlimagen2;
+	}
+
+	public void setUrlimagen2(String urlimagen2) {
+		this.urlimagen2 = urlimagen2;
+	}
+
+    public String getUrlimagen3() {
+		return urlimagen3;
+	}
+
+	public void setUrlimagen3(String urlimagen3) {
+		this.urlimagen3 = urlimagen3;
 	}
     
     

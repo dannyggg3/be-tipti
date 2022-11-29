@@ -410,13 +410,50 @@ public class ItemService {
                   fotografiaitemDTO.setIdusuariomodifica(productosItems.getIdUsuario());
                   fotografiaitemDTO.setIplog(productosItems.getIplog());
                   fotografiaitemDTO.setUrlimagen(productoItem.getItem().getUrlimagen());
-
  	           //CARGA INICIAL MOVIMIENTO 1
 
                     final Fotografiaitem fotografiaitem = new Fotografiaitem();
                     mapToEntityFoto(fotografiaitemDTO, fotografiaitem);
-                    fotografiaitemRepository.save(fotografiaitem).getIdfotografiaitem();
- 	           
+                    fotografiaitemRepository.save(fotografiaitem);
+
+                    // -----------------------------IMAGEN 2 ---------------------------------//
+
+                    FotografiaitemDTO fotografiaitemDTO2=new FotografiaitemDTO();
+                    fotografiaitemDTO2.setIditem(item.getIditem());
+                    fotografiaitemDTO2.setAnexado(true);
+                    fotografiaitemDTO2.setEstado("ACT");
+                    fotografiaitemDTO2.setIdempresasucursal(productosItems.getIdempresasucursal());
+                    fotografiaitemDTO2.setFecharegistro(OffsetDateTime.now().toString());
+                    fotografiaitemDTO2.setFechamodificacion(OffsetDateTime.now().toString());
+                    fotografiaitemDTO2.setIdusuariocrea(productosItems.getIdUsuario());
+                    fotografiaitemDTO2.setIdusuariomodifica(productosItems.getIdUsuario());
+                    fotografiaitemDTO2.setIplog(productosItems.getIplog());
+                    fotografiaitemDTO2.setUrlimagen(productoItem.getItem().getUrlimagen2());
+                      //CARGA INICIAL MOVIMIENTO 1
+  
+                      final Fotografiaitem fotografiaitem2 = new Fotografiaitem();
+                      mapToEntityFoto(fotografiaitemDTO2, fotografiaitem2);
+                      fotografiaitemRepository.save(fotografiaitem2);
+
+                      // ---------------------------- imagen 3 ----------------------------------//
+
+                      FotografiaitemDTO fotografiaitemDTO3=new FotografiaitemDTO();
+                      fotografiaitemDTO3.setIditem(item.getIditem());
+                      fotografiaitemDTO3.setAnexado(true);
+                      fotografiaitemDTO3.setEstado("ACT");
+                      fotografiaitemDTO3.setIdempresasucursal(productosItems.getIdempresasucursal());
+                      fotografiaitemDTO3.setFecharegistro(OffsetDateTime.now().toString());
+                      fotografiaitemDTO3.setFechamodificacion(OffsetDateTime.now().toString());
+                      fotografiaitemDTO3.setIdusuariocrea(productosItems.getIdUsuario());
+                      fotografiaitemDTO3.setIdusuariomodifica(productosItems.getIdUsuario());
+                      fotografiaitemDTO3.setIplog(productosItems.getIplog());
+                      fotografiaitemDTO3.setUrlimagen(productoItem.getItem().getUrlimagen3());
+                        //CARGA INICIAL MOVIMIENTO 1
+    
+                        final Fotografiaitem fotografiaitem3 = new Fotografiaitem();
+                        mapToEntityFoto(fotografiaitemDTO3, fotografiaitem3);
+                        fotografiaitemRepository.save(fotografiaitem3);
+
  	    	}
  			 
  		 }
