@@ -89,4 +89,10 @@ public class ItemResource {
 	    	return itemService.desactivarItems(productsItems);
 	 }
 
+     @PostMapping("itemsCategorias/{idCategoria}/{idSubcategoria}")
+	    
+     public EcReturn itemsCategorias(@PathVariable final Long idCategoria,@PathVariable final Long idSubcategoria){
+       return itemService.itemsCategorias(idCategoria,idSubcategoria);
+    }
+
 }

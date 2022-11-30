@@ -164,8 +164,6 @@ public class ItemDTO {
 		this.novedad = novedad;
 	}
 
-    
-
     public Long getIditem() {
         return iditem;
     }
