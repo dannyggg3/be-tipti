@@ -347,7 +347,7 @@ public class ItemService {
 
 							 if(itemPro!=null ) {
 								 
-								 itemPro.setEstado(producto.isDisponoble()==true ? "ACT":"INA");
+								 itemPro.setEstado(producto.isDisponible()==true ? "ACT":"INA");
 								 itemPro.setNovedad(producto.getMotivo());
 								 itemPro.setNomostrarenapp(producto.isNomostrarenapp());
 								 itemRepository.save(itemPro);

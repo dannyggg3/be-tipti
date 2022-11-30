@@ -4,7 +4,7 @@ public class ItemDesactivarDTO {
 	
 	 private String codigo;
 	 
-	 private boolean disponoble;
+	 private boolean disponible;
 	 
 	 private String motivo;
 	 
@@ -18,12 +18,12 @@ public class ItemDesactivarDTO {
 		this.codigo = codigo;
 	}
 
-	public boolean isDisponoble() {
-		return disponoble;
+	public boolean isDisponible() {
+		return disponible;
 	}
 
-	public void setDisponoble(boolean disponoble) {
-		this.disponoble = disponoble;
+	public void setDisponible(boolean disponible) {
+		this.disponible = disponible;
 	}
 
 	public String getMotivo() {
