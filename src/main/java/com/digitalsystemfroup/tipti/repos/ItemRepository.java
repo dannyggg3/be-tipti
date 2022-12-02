@@ -8,10 +8,43 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 
 public interface ItemRepository extends JpaRepository<Item, Long> {
 	
 	List<Item> findByIdproducto(Producto producto);
 
+	
+	
+	@Query("SELECT i,s,d from Saldobodegaitem s "
+			+ "inner join s.iditem i on s.iditem=i.iditem "
+			+ "inner join i.idproducto p on i.idproducto=p.idproducto "
+			+ "inner join p.idcategoria c on c.idcategoria=p.idcategoria and c.idcategoria=:idCateg "
+			+ "inner join Detalleprecio d on d.iditem=i.iditem")
+	List<Object[]> ItemsCategoria(@Param("idCateg") long idCateg);
+	
+	@Query("SELECT i,s,d from Saldobodegaitem s "
+			+ "inner join s.iditem i on s.iditem=i.iditem "
+			+ "inner join i.idproducto p on i.idproducto=p.idproducto and p.idsubcategoria = :idSubcate "
+			+ "inner join p.idcategoria c on c.idcategoria=p.idcategoria and c.idcategoria=:idCateg "
+			+ "inner join Detalleprecio d on d.iditem=i.iditem ")
+	List<Object[]> ItemsCategoriaSubcatego(@Param("idCateg") long idCateg,@Param("idSubcate") long idSubcate);
+	
+	
+	@Query("SELECT i,s,d from Saldobodegaitem s "
+			+ "inner join s.iditem i on s.iditem=i.iditem "
+			+ "inner join i.idproducto p on i.idproducto=p.idproducto and p.idsubcategoria = :idSubcate "
+			+ "inner join p.idcategoria c on c.idcategoria=p.idcategoria "
+			+ "inner join Detalleprecio d on d.iditem=i.iditem")
+	List<Object[]> ItemsSubcatego(@Param("idSubcate") long idSubcate);
+
+	@Query("SELECT i,s,d from Saldobodegaitem s "
+			+ "inner join s.iditem i on s.iditem=i.iditem "
+			+ "inner join i.idproducto p on i.idproducto=p.idproducto "
+			+ "inner join p.idcategoria c on c.idcategoria=p.idcategoria "
+			+ "inner join Detalleprecio d on d.iditem=i.iditem")
+	List<Object[]> ItemsTodo(@Param("idSubcate") long idSubcate);
+	
 }

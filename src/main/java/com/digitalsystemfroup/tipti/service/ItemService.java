@@ -26,8 +26,10 @@ import com.digitalsystemfroup.tipti.model.ActualizarSaldoDTO;
 import com.digitalsystemfroup.tipti.model.DesactivarItemDTO;
 import com.digitalsystemfroup.tipti.model.DetalleprecioDTO;
 import com.digitalsystemfroup.tipti.model.FotografiaitemDTO;
+import com.digitalsystemfroup.tipti.model.ItemConsulta;
 import com.digitalsystemfroup.tipti.model.ItemDTO;
 import com.digitalsystemfroup.tipti.model.ItemDesactivarDTO;
+import com.digitalsystemfroup.tipti.model.ItemsConsultaDTO;
 import com.digitalsystemfroup.tipti.model.ItemsSaldos;
 import com.digitalsystemfroup.tipti.model.MovimientobodegaitemDTO;
 import com.digitalsystemfroup.tipti.model.ProductoDTO;
@@ -382,15 +384,151 @@ public class ItemService {
 		
 	} catch (Exception err) {
 		 return ExceptionHandling.get(err);
-	}
-	 
-	
-	 
-	 
+	} 
 	
  }
 
  
+
+ public EcReturn itemsCategorias(final Long idCategoria,final Long idSubcategoria ) {
+
+        try {
+
+                EcReturn vl_return = new EcReturn();
+                
+                
+
+                
+                List<ItemConsulta> itemConsulta=new ArrayList<ItemConsulta>();
+                
+               
+                
+                if(idCategoria==0 && idSubcategoria==0) {
+                	
+                	 List<Object[]> reportDetails = itemRepository.ItemsTodo(idCategoria);
+                     for (Object[] reportDetail : reportDetails) {
+                     	Item Item = (Item) reportDetail[0];
+                     	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
+                     	Detalleprecio Detalleprecio=(Detalleprecio) reportDetail[2];
+                     	
+                     	ItemDTO item  =new ItemDTO();
+                     	item = mapToDTO(Item,item);
+                     	
+                     	SaldobodegaitemDTO saldo=new SaldobodegaitemDTO();
+                     	saldo=mapToDTOSaldo(Saldo,saldo);
+                     	
+                     	DetalleprecioDTO detalle  =new DetalleprecioDTO();
+                     	detalle = mapToDTODetallePrecio(Detalleprecio,detalle);
+                     	
+                     	ItemConsulta i=new ItemConsulta();
+                     	i.setItem(item);
+                     	i.setSaldo(saldo);
+                     	i.setDetalleprecio(detalle);
+                     	
+                     	itemConsulta.add(i);
+                 
+                      }
+                }
+                
+                if(idCategoria>0 && idSubcategoria>0) {
+                	
+                	 List<Object[]> reportDetails = itemRepository.ItemsCategoriaSubcatego(idCategoria,idSubcategoria);
+                     for (Object[] reportDetail : reportDetails) {
+                     	Item Item = (Item) reportDetail[0];
+                     	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
+                     	Detalleprecio Detalleprecio=(Detalleprecio) reportDetail[2];
+                     	
+                     	ItemDTO item  =new ItemDTO();
+                     	item = mapToDTO(Item,item);
+                     	
+                     	SaldobodegaitemDTO saldo=new SaldobodegaitemDTO();
+                     	saldo=mapToDTOSaldo(Saldo,saldo);
+                     	
+                     	DetalleprecioDTO detalle  =new DetalleprecioDTO();
+                     	detalle = mapToDTODetallePrecio(Detalleprecio,detalle);
+                     	
+                     	ItemConsulta i=new ItemConsulta();
+                     	i.setItem(item);
+                     	i.setSaldo(saldo);
+                     	i.setDetalleprecio(detalle);
+                     	
+                     	itemConsulta.add(i);
+                 
+                      }
+             
+                	
+                }
+                
+                if(idCategoria>0 && idSubcategoria==0) {
+                	
+                	 List<Object[]> reportDetails = itemRepository.ItemsCategoria(idCategoria);
+                     for (Object[] reportDetail : reportDetails) {
+                     	Item Item = (Item) reportDetail[0];
+                     	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
+                     	Detalleprecio Detalleprecio=(Detalleprecio) reportDetail[2];
+                     	
+                     	ItemDTO item  =new ItemDTO();
+                     	item = mapToDTO(Item,item);
+                     	
+                     	SaldobodegaitemDTO saldo=new SaldobodegaitemDTO();
+                     	saldo=mapToDTOSaldo(Saldo,saldo);
+                     	
+                     	DetalleprecioDTO detalle  =new DetalleprecioDTO();
+                     	detalle = mapToDTODetallePrecio(Detalleprecio,detalle);
+                     	
+                     	ItemConsulta i=new ItemConsulta();
+                     	i.setItem(item);
+                     	i.setSaldo(saldo);
+                     	i.setDetalleprecio(detalle);
+                     	
+                     	itemConsulta.add(i);
+                 
+                      }
+                	
+                	
+                }
+                
+                if(idCategoria==0 && idSubcategoria>0) {
+                	
+                	List<Object[]> reportDetails = itemRepository.ItemsSubcatego(idSubcategoria);
+                    for (Object[] reportDetail : reportDetails) {
+                    	Item Item = (Item) reportDetail[0];
+                    	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
+                    	Detalleprecio Detalleprecio=(Detalleprecio) reportDetail[2];
+                    	
+                    	ItemDTO item  =new ItemDTO();
+                    	item = mapToDTO(Item,item);
+                    	
+                    	SaldobodegaitemDTO saldo=new SaldobodegaitemDTO();
+                    	saldo=mapToDTOSaldo(Saldo,saldo);
+                    	
+                    	DetalleprecioDTO detalle  =new DetalleprecioDTO();
+                    	detalle = mapToDTODetallePrecio(Detalleprecio,detalle);
+                    	
+                    	ItemConsulta i=new ItemConsulta();
+                    	i.setItem(item);
+                    	i.setSaldo(saldo);
+                    	i.setDetalleprecio(detalle);
+                    	
+                    	itemConsulta.add(i);
+                
+                     }
+
+                	
+                }
+                
+                
+              
+                vl_return.setData(itemConsulta);
+                
+                
+                return vl_return;
+                
+        } catch (Exception err) {
+                return ExceptionHandling.get(err);
+        }
+
+ }
  
  public EcReturn createInventario(final CreateInventarioREQUEST productosItems) {
  	
@@ -771,6 +909,51 @@ public class ItemService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "iditem not found"));
         fotografiaitem.setIditem(iditem);
         return fotografiaitem;
+    }
+    
+    private SaldobodegaitemDTO mapToDTOSaldo(final Saldobodegaitem saldobodegaitem,
+            final SaldobodegaitemDTO saldobodegaitemDTO) {
+        saldobodegaitemDTO.setIdsaldobodegaitem(saldobodegaitem.getIdsaldobodegaitem());
+        saldobodegaitemDTO.setSaldo(saldobodegaitem.getSaldo());
+        saldobodegaitemDTO.setSaldominimo(saldobodegaitem.getSaldominimo());
+        saldobodegaitemDTO.setMailalerta(saldobodegaitem.getMailalerta());
+        saldobodegaitemDTO.setEstado(saldobodegaitem.getEstado());
+        saldobodegaitemDTO.setIdempresasucursal(saldobodegaitem.getIdempresasucursal());
+        saldobodegaitemDTO.setFecharegistro(saldobodegaitem.getFecharegistro().toString());
+        saldobodegaitemDTO.setFechamodificacion(saldobodegaitem.getFechamodificacion().toString());
+        saldobodegaitemDTO.setIdusuariocrea(saldobodegaitem.getIdusuariocrea());
+        saldobodegaitemDTO.setIdusuariomodifica(saldobodegaitem.getIdusuariomodifica());
+        saldobodegaitemDTO.setIplog(saldobodegaitem.getIplog());
+        saldobodegaitemDTO.setIdbodega(saldobodegaitem.getIdbodega() == null ? null : saldobodegaitem.getIdbodega().getIdbodega());
+        saldobodegaitemDTO.setIditem(saldobodegaitem.getIditem() == null ? null : saldobodegaitem.getIditem().getIditem());
+        return saldobodegaitemDTO;
+    }
+    
+    private DetalleprecioDTO mapToDTODetallePrecio(final Detalleprecio detalleprecio,
+            final DetalleprecioDTO detalleprecioDTO) {
+        detalleprecioDTO.setIddetalleprecio(detalleprecio.getIddetalleprecio());
+        detalleprecioDTO.setPreciocosto(detalleprecio.getPreciocosto());
+        detalleprecioDTO.setPrecionoafiliado(detalleprecio.getPrecionoafiliado());
+        detalleprecioDTO.setPrecioafiliado(detalleprecio.getPrecioafiliado());
+        detalleprecioDTO.setPrecionoafiliadofinal(detalleprecio.getPrecionoafiliadofinal());
+        detalleprecioDTO.setPrecioafiliadofinal(detalleprecio.getPrecioafiliadofinal());
+        detalleprecioDTO.setPreciopromocion(detalleprecio.getPreciopromocion());
+        detalleprecioDTO.setCantidadpormayor(detalleprecio.getCantidadpormayor());
+        detalleprecioDTO.setComentario(detalleprecio.getComentario());
+        detalleprecioDTO.setFechainicio(detalleprecio.getFechainicio().toString());
+        detalleprecioDTO.setFechafin(detalleprecio.getFechafin().toString());
+        detalleprecioDTO.setAplicapromocion(detalleprecio.getAplicapromocion());
+        detalleprecioDTO.setFechainiciopromocion(detalleprecio.getFechainiciopromocion().toString());
+        detalleprecioDTO.setFechafinpromocion(detalleprecio.getFechafinpromocion().toString());
+        detalleprecioDTO.setEstado(detalleprecio.getEstado());
+        detalleprecioDTO.setIdempresasucursal(detalleprecio.getIdempresasucursal());
+        detalleprecioDTO.setFecharegistro(detalleprecio.getFecharegistro().toString());
+        detalleprecioDTO.setFechamodificacion(detalleprecio.getFechamodificacion().toString());
+        detalleprecioDTO.setIdusuariocrea(detalleprecio.getIdusuariocrea());
+        detalleprecioDTO.setIdusuariomodifica(detalleprecio.getIdusuariomodifica());
+        detalleprecioDTO.setIplog(detalleprecio.getIplog());
+        detalleprecioDTO.setIditem(detalleprecio.getIditem() == null ? null : detalleprecio.getIditem().getIditem());
+        return detalleprecioDTO;
     }
     
    
