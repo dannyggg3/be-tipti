@@ -19,26 +19,26 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 	
 	
 	@Query("SELECT i,s,d from Saldobodegaitem s "
-			+ "inner join s.iditem i on s.iditem=i.iditem "
+			+ "inner join s.iditem i on s.iditem=i.iditem and (i.nombre like %:texto% or i.descripcion like %:texto%) "
 			+ "inner join i.idproducto p on i.idproducto=p.idproducto "
 			+ "inner join p.idcategoria c on c.idcategoria=p.idcategoria and c.idcategoria=:idCateg "
 			+ "inner join Detalleprecio d on d.iditem=i.iditem")
-	List<Object[]> ItemsCategoria(@Param("idCateg") long idCateg);
+	List<Object[]> ItemsCategoria(@Param("idCateg") long idCateg,@Param("texto") String Texto);
 	
 	@Query("SELECT i,s,d from Saldobodegaitem s "
-			+ "inner join s.iditem i on s.iditem=i.iditem "
+			+ "inner join s.iditem i on s.iditem=i.iditem and (i.nombre like %:texto% or i.descripcion like %:texto%) "
 			+ "inner join i.idproducto p on i.idproducto=p.idproducto and p.idsubcategoria = :idSubcate "
 			+ "inner join p.idcategoria c on c.idcategoria=p.idcategoria and c.idcategoria=:idCateg "
 			+ "inner join Detalleprecio d on d.iditem=i.iditem ")
-	List<Object[]> ItemsCategoriaSubcatego(@Param("idCateg") long idCateg,@Param("idSubcate") long idSubcate);
+	List<Object[]> ItemsCategoriaSubcatego(@Param("idCateg") long idCateg,@Param("idSubcate") long idSubcate,@Param("texto") String Texto);
 	
 	
 	@Query("SELECT i,s,d from Saldobodegaitem s "
-			+ "inner join s.iditem i on s.iditem=i.iditem "
+			+ "inner join s.iditem i on s.iditem=i.iditem and (i.nombre like %:texto% or i.descripcion like %:texto%) "
 			+ "inner join i.idproducto p on i.idproducto=p.idproducto and p.idsubcategoria = :idSubcate "
 			+ "inner join p.idcategoria c on c.idcategoria=p.idcategoria "
 			+ "inner join Detalleprecio d on d.iditem=i.iditem")
-	List<Object[]> ItemsSubcatego(@Param("idSubcate") long idSubcate);
+	List<Object[]> ItemsSubcatego(@Param("idSubcate") long idSubcate,@Param("texto") String Texto);
 
 	@Query("SELECT i,s,d from Saldobodegaitem s "
 			+ "inner join s.iditem i on s.iditem=i.iditem "

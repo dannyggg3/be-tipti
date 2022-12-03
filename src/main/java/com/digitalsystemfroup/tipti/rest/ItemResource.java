@@ -4,6 +4,7 @@ import com.digitalsystemfroup.request.CreateProveedorREQUEST;
 import com.digitalsystemfroup.request.productos.CreateInventarioREQUEST;
 import com.digitalsystemfroup.request.productos.CreateProductsItemsREQUEST;
 import com.digitalsystemfroup.tipti.model.ActualizarSaldoDTO;
+import com.digitalsystemfroup.tipti.model.ConsultaItemsDTO;
 import com.digitalsystemfroup.tipti.model.DesactivarItemDTO;
 import com.digitalsystemfroup.tipti.model.ItemDTO;
 import com.digitalsystemfroup.tipti.service.ItemService;
@@ -89,10 +90,10 @@ public class ItemResource {
 	    	return itemService.desactivarItems(productsItems);
 	 }
 
-     @PostMapping("itemsCategorias/{idCategoria}/{idSubcategoria}")
-	    
-     public EcReturn itemsCategorias(@PathVariable final Long idCategoria,@PathVariable final Long idSubcategoria){
-       return itemService.itemsCategorias(idCategoria,idSubcategoria);
+     @PostMapping("itemsCategorias")
+     
+     public EcReturn itemsCategorias(@RequestBody @Valid final ConsultaItemsDTO consulta){
+       return itemService.itemsCategorias(consulta);
     }
 
 }

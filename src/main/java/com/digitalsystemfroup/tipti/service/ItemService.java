@@ -23,6 +23,7 @@ import com.digitalsystemfroup.tipti.domain.Tipoproducto;
 import com.digitalsystemfroup.tipti.domain.Unidadmedida;
 import com.digitalsystemfroup.tipti.exception.ExceptionHandling;
 import com.digitalsystemfroup.tipti.model.ActualizarSaldoDTO;
+import com.digitalsystemfroup.tipti.model.ConsultaItemsDTO;
 import com.digitalsystemfroup.tipti.model.DesactivarItemDTO;
 import com.digitalsystemfroup.tipti.model.DetalleprecioDTO;
 import com.digitalsystemfroup.tipti.model.FotografiaitemDTO;
@@ -390,22 +391,22 @@ public class ItemService {
 
  
 
- public EcReturn itemsCategorias(final Long idCategoria,final Long idSubcategoria ) {
+ public EcReturn itemsCategorias(final ConsultaItemsDTO consulta ) {
 
         try {
 
                 EcReturn vl_return = new EcReturn();
                 
-                
+                consulta.setTexto(consulta.getTexto().replace(" ", "%"));
 
                 
                 List<ItemConsulta> itemConsulta=new ArrayList<ItemConsulta>();
                 
                
                 
-                if(idCategoria==0 && idSubcategoria==0) {
+                if(consulta.getIdCategoria()==0 && consulta.getIdSubcategoria()==0) {
                 	
-                	 List<Object[]> reportDetails = itemRepository.ItemsTodo(idCategoria);
+                	 List<Object[]> reportDetails = itemRepository.ItemsTodo(consulta.getIdCategoria());
                      for (Object[] reportDetail : reportDetails) {
                      	Item Item = (Item) reportDetail[0];
                      	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
@@ -430,9 +431,9 @@ public class ItemService {
                       }
                 }
                 
-                if(idCategoria>0 && idSubcategoria>0) {
+                if(consulta.getIdCategoria()>0 && consulta.getIdSubcategoria()>0) {
                 	
-                	 List<Object[]> reportDetails = itemRepository.ItemsCategoriaSubcatego(idCategoria,idSubcategoria);
+                	 List<Object[]> reportDetails = itemRepository.ItemsCategoriaSubcatego(consulta.getIdCategoria(),consulta.getIdSubcategoria(),consulta.getTexto());
                      for (Object[] reportDetail : reportDetails) {
                      	Item Item = (Item) reportDetail[0];
                      	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
@@ -459,9 +460,9 @@ public class ItemService {
                 	
                 }
                 
-                if(idCategoria>0 && idSubcategoria==0) {
+                if(consulta.getIdCategoria()>0 && consulta.getIdSubcategoria()==0) {
                 	
-                	 List<Object[]> reportDetails = itemRepository.ItemsCategoria(idCategoria);
+                	 List<Object[]> reportDetails = itemRepository.ItemsCategoria(consulta.getIdCategoria(),consulta.getTexto());
                      for (Object[] reportDetail : reportDetails) {
                      	Item Item = (Item) reportDetail[0];
                      	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
@@ -488,9 +489,9 @@ public class ItemService {
                 	
                 }
                 
-                if(idCategoria==0 && idSubcategoria>0) {
+                if(consulta.getIdCategoria()==0 && consulta.getIdSubcategoria()>0) {
                 	
-                	List<Object[]> reportDetails = itemRepository.ItemsSubcatego(idSubcategoria);
+                	List<Object[]> reportDetails = itemRepository.ItemsSubcatego(consulta.getIdSubcategoria(),consulta.getTexto());
                     for (Object[] reportDetail : reportDetails) {
                     	Item Item = (Item) reportDetail[0];
                     	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
