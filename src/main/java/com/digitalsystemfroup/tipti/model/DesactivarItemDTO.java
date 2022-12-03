@@ -5,8 +5,8 @@ import java.util.List;
 public class DesactivarItemDTO {
 	
 	 private Long idempresasucursal;
-	 private Long idUsuario;
-	 private Long idBodega;
+	 private Long idusuario;
+	 private Long idbodega;
 	 private Long idempresa;
 	 
 	 List<ItemDesactivarDTO> items;
@@ -19,20 +19,20 @@ public class DesactivarItemDTO {
 		this.idempresasucursal = idempresasucursal;
 	}
 
-	public Long getIdUsuario() {
-		return idUsuario;
+	public Long getIdusuario() {
+		return idusuario;
 	}
 
-	public void setIdUsuario(Long idUsuario) {
-		this.idUsuario = idUsuario;
+	public void setIdusuario(Long idusuario) {
+		this.idusuario = idusuario;
 	}
 
-	public Long getIdBodega() {
-		return idBodega;
+	public Long getIdbodega() {
+		return idbodega;
 	}
 
-	public void setIdBodega(Long idBodega) {
-		this.idBodega = idBodega;
+	public void setIdbodega(Long idbodega) {
+		this.idbodega = idbodega;
 	}
 
 	public Long getIdempresa() {
