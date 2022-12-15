@@ -13,6 +13,8 @@ import com.digitalsystemfroup.tipti.utils.EcReturn;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import java.util.List;
 import javax.validation.Valid;
+
+import org.springdoc.core.converters.models.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -92,8 +94,8 @@ public class ItemResource {
 
      @PostMapping("itemsCategorias")
      
-     public EcReturn itemsCategorias(@RequestBody @Valid final ConsultaItemsDTO consulta){
-       return itemService.itemsCategorias(consulta);
+     public EcReturn itemsCategorias(@RequestBody @Valid final ConsultaItemsDTO consulta,org.springframework.data.domain.Pageable pageable){
+       return itemService.itemsCategorias(consulta,pageable);
     }
 
 }

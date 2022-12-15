@@ -26,6 +26,7 @@ import com.digitalsystemfroup.tipti.model.ActualizarSaldoDTO;
 import com.digitalsystemfroup.tipti.model.ConsultaItemsDTO;
 import com.digitalsystemfroup.tipti.model.DesactivarItemDTO;
 import com.digitalsystemfroup.tipti.model.DetalleprecioDTO;
+import com.digitalsystemfroup.tipti.model.FiltrarProductosDTO;
 import com.digitalsystemfroup.tipti.model.FotografiaitemDTO;
 import com.digitalsystemfroup.tipti.model.ItemConsulta;
 import com.digitalsystemfroup.tipti.model.ItemDTO;
@@ -59,7 +60,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-
+import org.springdoc.core.converters.models.Pageable;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -391,7 +393,7 @@ public class ItemService {
 
  
 
- public EcReturn itemsCategorias(final ConsultaItemsDTO consulta ) {
+ public EcReturn itemsCategorias(final ConsultaItemsDTO consulta,org.springframework.data.domain.Pageable pageable ) {
 
         try {
 
@@ -402,11 +404,21 @@ public class ItemService {
                 
                 List<ItemConsulta> itemConsulta=new ArrayList<ItemConsulta>();
                 
+                FiltrarProductosDTO dto=new FiltrarProductosDTO();
+                
+                Map<String, Object> jsonReturn = new HashMap<>();
                
                 
                 if(consulta.getIdCategoria()==0 && consulta.getIdSubcategoria()==0) {
                 	
-                	 List<Object[]> reportDetails = itemRepository.ItemsTodo(consulta.getIdCategoria());
+                	 Page<Object[]> reportDetails = itemRepository.ItemsTodoPage(consulta.getIdCategoria(),pageable);
+                	 
+                	 dto.setTotalElemets(reportDetails.getTotalElements());
+                	 dto.setTotalPages(reportDetails.getTotalPages()-1);
+                	 dto.setTotalSize(reportDetails.getSize());
+                	 
+               
+                	
                      for (Object[] reportDetail : reportDetails) {
                      	Item Item = (Item) reportDetail[0];
                      	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
@@ -433,8 +445,11 @@ public class ItemService {
                 
                 if(consulta.getIdCategoria()>0 && consulta.getIdSubcategoria()>0) {
                 	
-                	 List<Object[]> reportDetails = itemRepository.ItemsCategoriaSubcatego(consulta.getIdCategoria(),consulta.getIdSubcategoria(),consulta.getTexto());
-                     for (Object[] reportDetail : reportDetails) {
+                	 Page<Object[]> reportDetails = itemRepository.ItemsCategoriaSubcatego(consulta.getIdCategoria(),consulta.getIdSubcategoria(),consulta.getTexto(),pageable);
+                	 dto.setTotalElemets(reportDetails.getTotalElements());
+                	 dto.setTotalPages(reportDetails.getTotalPages()-1);
+                	 dto.setTotalSize(reportDetails.getSize());
+                	 for (Object[] reportDetail : reportDetails) {
                      	Item Item = (Item) reportDetail[0];
                      	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
                      	Detalleprecio Detalleprecio=(Detalleprecio) reportDetail[2];
@@ -462,8 +477,11 @@ public class ItemService {
                 
                 if(consulta.getIdCategoria()>0 && consulta.getIdSubcategoria()==0) {
                 	
-                	 List<Object[]> reportDetails = itemRepository.ItemsCategoria(consulta.getIdCategoria(),consulta.getTexto());
-                     for (Object[] reportDetail : reportDetails) {
+                	 Page<Object[]> reportDetails = itemRepository.ItemsCategoria(consulta.getIdCategoria(),consulta.getTexto(),pageable);
+                	 dto.setTotalElemets(reportDetails.getTotalElements());
+                	 dto.setTotalPages(reportDetails.getTotalPages()-1);
+                	 dto.setTotalSize(reportDetails.getSize());
+                	 for (Object[] reportDetail : reportDetails) {
                      	Item Item = (Item) reportDetail[0];
                      	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
                      	Detalleprecio Detalleprecio=(Detalleprecio) reportDetail[2];
@@ -491,8 +509,11 @@ public class ItemService {
                 
                 if(consulta.getIdCategoria()==0 && consulta.getIdSubcategoria()>0) {
                 	
-                	List<Object[]> reportDetails = itemRepository.ItemsSubcatego(consulta.getIdSubcategoria(),consulta.getTexto());
-                    for (Object[] reportDetail : reportDetails) {
+                	Page<Object[]> reportDetails = itemRepository.ItemsSubcatego(consulta.getIdSubcategoria(),consulta.getTexto(),pageable);
+                	 dto.setTotalElemets(reportDetails.getTotalElements());
+                	 dto.setTotalPages(reportDetails.getTotalPages()-1);
+                	 dto.setTotalSize(reportDetails.getSize());
+                	for (Object[] reportDetail : reportDetails) {
                     	Item Item = (Item) reportDetail[0];
                     	Saldobodegaitem Saldo = (Saldobodegaitem) reportDetail[1];
                     	Detalleprecio Detalleprecio=(Detalleprecio) reportDetail[2];
@@ -519,8 +540,10 @@ public class ItemService {
                 }
                 
                 
-              
-                vl_return.setData(itemConsulta);
+               
+                
+                dto.setItemConsulta(itemConsulta);
+                vl_return.setData(dto);
                 
                 
                 return vl_return;
