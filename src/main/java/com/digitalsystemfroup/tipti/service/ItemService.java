@@ -797,6 +797,7 @@ public class ItemService {
         producto.setSecuencial(productoDTO.getSecuencial());
         producto.setAplicaiva(productoDTO.getAplicaiva());
         producto.setAplicadescuento(productoDTO.getAplicadescuento());
+        producto.setIdiva(productoDTO.getIdiva());
         producto.setEstado(productoDTO.getEstado());
         producto.setIdempresasucursal(productoDTO.getIdempresasucursal());
         producto.setFecharegistro( OffsetDateTime.parse( productoDTO.getFecharegistro()));

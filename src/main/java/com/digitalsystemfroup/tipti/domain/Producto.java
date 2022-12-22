@@ -34,6 +34,9 @@ public class Producto {
     @Column
     private Long idsubcategoria;
 
+    @Column
+    private Long idiva;
+
     @Column(nullable = false, length = 25)
     private String codigo;
 
@@ -108,7 +111,15 @@ public class Producto {
         this.idsubcategoria = idsubcategoria;
     }
 
-    public String getCodigo() {
+    public Long getIdiva() {
+		return idiva;
+	}
+
+	public void setIdiva(Long idiva) {
+		this.idiva = idiva;
+	}
+
+	public String getCodigo() {
         return codigo;
     }
 

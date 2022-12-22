@@ -62,6 +62,8 @@ public class ProductoDTO {
     @NotNull
     private Long idtipoproducto;
 
+    private Long idiva;
+
     @NotNull
     private Long idunidadmedida;
 
@@ -209,7 +211,15 @@ public class ProductoDTO {
         this.idtipoproducto = idtipoproducto;
     }
 
-    public Long getIdunidadmedida() {
+    public Long getIdiva() {
+		return idiva;
+	}
+
+	public void setIdiva(Long idiva) {
+		this.idiva = idiva;
+	}
+
+	public Long getIdunidadmedida() {
         return idunidadmedida;
     }
 
