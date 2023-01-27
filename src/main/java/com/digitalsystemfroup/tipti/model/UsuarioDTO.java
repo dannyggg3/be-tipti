@@ -1,9 +1,7 @@
 package com.digitalsystemfroup.tipti.model;
 
-import java.time.OffsetDateTime;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
-
 
 public class UsuarioDTO {
 
@@ -56,9 +54,6 @@ public class UsuarioDTO {
     @NotNull
     @Size(max = 20)
     private String iplog;
-
-    @NotNull
-    private Long idempresa;
 
     @NotNull
     private Long idpersona;
@@ -197,14 +192,6 @@ public class UsuarioDTO {
 
     public void setIplog(final String iplog) {
         this.iplog = iplog;
-    }
-
-    public Long getIdempresa() {
-        return idempresa;
-    }
-
-    public void setIdempresa(final Long idempresa) {
-        this.idempresa = idempresa;
     }
 
     public Long getIdpersona() {

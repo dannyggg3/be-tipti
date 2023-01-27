@@ -106,9 +106,6 @@ public class Empresa {
     @OneToMany(mappedBy = "idempresa")
     private Set<Producto> idempresaProductos;
 
-    @OneToMany(mappedBy = "idempresa")
-    private Set<Usuario> idempresaUsuarios;
-
     public Long getIdempresa() {
         return idempresa;
     }
@@ -323,14 +320,6 @@ public class Empresa {
 
     public void setIdempresaProductos(final Set<Producto> idempresaProductos) {
         this.idempresaProductos = idempresaProductos;
-    }
-
-    public Set<Usuario> getIdempresaUsuarios() {
-        return idempresaUsuarios;
-    }
-
-    public void setIdempresaUsuarios(final Set<Usuario> idempresaUsuarios) {
-        this.idempresaUsuarios = idempresaUsuarios;
     }
 
 }

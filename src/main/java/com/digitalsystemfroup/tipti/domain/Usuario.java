@@ -11,24 +11,12 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.persistence.SequenceGenerator;
-
 
 @Entity
 public class Usuario {
 
     @Id
-    @Column(nullable = false, updatable = false)
-    @SequenceGenerator(
-            name = "primary_sequence",
-            sequenceName = "primary_sequence",
-            allocationSize = 1,
-            initialValue = 10000
-    )
-    @GeneratedValue(
-            strategy = GenerationType.SEQUENCE,
-            generator = "primary_sequence"
-    )
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long idusuario;
 
     @Column(nullable = false, length = 100)
@@ -87,10 +75,6 @@ public class Usuario {
 
     @OneToMany(mappedBy = "idusuario")
     private Set<Rolusuario> idusuarioRolusuarios;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idempresa", nullable = false)
-    private Empresa idempresa;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idpersona", nullable = false)
@@ -255,14 +239,6 @@ public class Usuario {
 
     public void setIdusuarioRolusuarios(final Set<Rolusuario> idusuarioRolusuarios) {
         this.idusuarioRolusuarios = idusuarioRolusuarios;
-    }
-
-    public Empresa getIdempresa() {
-        return idempresa;
-    }
-
-    public void setIdempresa(final Empresa idempresa) {
-        this.idempresa = idempresa;
     }
 
     public Persona getIdpersona() {

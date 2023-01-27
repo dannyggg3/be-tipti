@@ -14,7 +14,6 @@ public class LoginDTO {
     @NotNull
     @Size(max = 100)
     private String usuario;
-
   
     @NotNull
     @Size(max = 100)
@@ -57,11 +56,7 @@ public class LoginDTO {
     private String iplog;
 
     @NotNull
-    private Long idempresa;
-
-    @NotNull
     private Long idpersona;
-    
     
     @JsonProperty("authToken")
    	private String authToken;
@@ -79,7 +74,7 @@ public class LoginDTO {
 			@Size(max = 100) String email, @NotNull @Size(max = 3) String estado, @NotNull Long idempresasucursal,
 			@NotNull String fecharegistro, @NotNull String fechamodificacion,
 			@NotNull Long idusuariocrea, Long idusuariomodifica, @NotNull @Size(max = 20) String iplog,
-			@NotNull Long idempresa, @NotNull Long idpersona, String authToken) {
+			@NotNull Long idpersona, String authToken) {
 
 		this.idusuario = idusuario;
 		this.usuario = usuario;
@@ -97,7 +92,6 @@ public class LoginDTO {
 		this.idusuariocrea = idusuariocrea;
 		this.idusuariomodifica = idusuariomodifica;
 		this.iplog = iplog;
-		this.idempresa = idempresa;
 		this.idpersona = idpersona;
 		this.authToken = authToken;
 	}
@@ -239,14 +233,6 @@ public class LoginDTO {
 
     public void setIplog(final String iplog) {
         this.iplog = iplog;
-    }
-
-    public Long getIdempresa() {
-        return idempresa;
-    }
-
-    public void setIdempresa(final Long idempresa) {
-        this.idempresa = idempresa;
     }
 
     public Long getIdpersona() {

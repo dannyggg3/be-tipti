@@ -137,7 +137,6 @@ public class UsuarioService {
                     		 vl_listUsuario.get(0).getIdusuariocrea(),
                     		 vl_listUsuario.get(0).getIdusuariomodifica(),
                     		 vl_listUsuario.get(0).getIplog(),
-                    		 vl_listUsuario.get(0).getIdempresa().getIdempresa(),
                     		 vl_listUsuario.get(0).getIdpersona().getIdpersona(),
                     		 token
                     );
@@ -200,7 +199,6 @@ public class UsuarioService {
     		 usuario.setFechaactivacion(OffsetDateTime.now().toString());
     		 usuario.setFechamodificacion(OffsetDateTime.now().toString());
     		 usuario.setFecharegistro(OffsetDateTime.now().toString());
-    		 usuario.setIdempresa(user.getIdempresa());
     		 usuario.setIdpersona(persona.getIdpersona());
     		 usuario.setIdempresasucursal(user.getPersona().getIdempresasucursal());
     		 usuario.setIdusuariocrea(user.getIdusuario());
@@ -268,7 +266,6 @@ public class UsuarioService {
         usuarioDTO.setIdusuariocrea(usuario.getIdusuariocrea());
         usuarioDTO.setIdusuariomodifica(usuario.getIdusuariomodifica());
         usuarioDTO.setIplog(usuario.getIplog());
-        usuarioDTO.setIdempresa(usuario.getIdempresa() == null ? null : usuario.getIdempresa().getIdempresa());
         usuarioDTO.setIdpersona(usuario.getIdpersona() == null ? null : usuario.getIdpersona().getIdpersona());
         return usuarioDTO;
     }
@@ -290,9 +287,6 @@ public class UsuarioService {
         usuario.setIdusuariocrea(usuarioDTO.getIdusuariocrea());
         usuario.setIdusuariomodifica(usuarioDTO.getIdusuariomodifica());
         usuario.setIplog(usuarioDTO.getIplog());
-        final Empresa idempresa = usuarioDTO.getIdempresa() == null ? null : empresaRepository.findById(usuarioDTO.getIdempresa())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idempresa not found"));
-        usuario.setIdempresa(idempresa);
         final Persona idpersona = usuarioDTO.getIdpersona() == null ? null : personaRepository.findById(usuarioDTO.getIdpersona())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "idpersona not found"));
         usuario.setIdpersona(idpersona);
